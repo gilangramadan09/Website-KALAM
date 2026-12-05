@@ -49,21 +49,25 @@ export const programBesar: ProgramBesar[] = [
     nama: "Pameran Pendidikan Islam",
     deskripsi:
       "Pameran yang mengangkat gagasan Pendidikan Islam sebagai solusi atas persoalan pendidikan.",
+    foto: "/foto-program/ppi.svg",
   },
   {
     singkatan: "Kurma",
     nama: "Kuliah Ramadhan",
     deskripsi: "Rangkaian kajian selama bulan Ramadhan untuk mahasiswa dan civitas akademik.",
+    foto: "/foto-program/kurma.svg",
   },
   {
     singkatan: "PMB",
     nama: "Penerimaan Mahasiswa Baru",
     deskripsi: "Program penyambutan dan pengenalan KALAM kepada mahasiswa baru UPI.",
+    foto: "/foto-program/pmb.svg",
   },
   {
-    singkatan: "Seminar",
+    singkatan: "SERUNI",
     nama: "Seminar Khairunnisa",
     deskripsi: "Seminar keislaman Khairunnisa yang diselenggarakan KALAM.",
+    foto: "/foto-program/seruni.svg",
   },
 ];
 
@@ -74,7 +78,6 @@ export const kegiatanRutinan: string[] = [
   "Dirasah Islamiyyah",
   "DINAMIKA",
   "Re-Divan",
-  "Halqoh",
-  "Yasinan",
-  "Mentoring",
+  "KARIMAH",
+  "Dirasah Jama'i",
 ];

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Varian = "utama" | "emas" | "garis" | "garisTerang";
+type Varian = "utama" | "emas" | "garis" | "garisTerang" | "pucat";
 
 interface ButtonProps {
   href: string;
@@ -21,6 +21,8 @@ const gayaVarian: Record<Varian, string> = {
     "border-2 border-primary-700 bg-white text-primary-800 shadow-sm hover:-translate-y-0.5 hover:bg-primary-50 hover:shadow-md",
   garisTerang:
     "border-2 border-white/70 text-white hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-lg",
+  pucat:
+    "bg-primary-100 text-primary-900 shadow-lg shadow-primary-950/20 hover:-translate-y-0.5 hover:bg-white hover:shadow-xl",
 };
 
 export default function Button({

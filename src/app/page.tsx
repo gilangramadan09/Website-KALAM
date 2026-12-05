@@ -1,181 +1,199 @@
+import Link from "next/link";
 import Button from "@/components/Button";
-import Card from "@/components/Card";
+import HeroSlider from "@/components/HeroSlider";
+import IslamicPattern from "@/components/IslamicPattern";
+import OpiniCard from "@/components/OpiniCard";
 import Section from "@/components/Section";
-import StatCard from "@/components/StatCard";
-import { kegiatanUtama, sekilasProfil } from "@/data/beranda";
+import { daftarOpini, pembukaOpini } from "@/data/opini";
 import { site } from "@/data/site";
-import { kegiatanRutinan, programBesar } from "@/data/tentang";
+import { kegiatanUtama } from "@/data/beranda";
+import { programBesar } from "@/data/tentang";
+import { visiMisiTahunIni } from "@/data/visi-misi";
 
 export default function Beranda() {
+  const opiniTerbaru = daftarOpini.slice(0, 3);
+
   return (
     <>
-      {/* Hero — adaptasi Referensi 1: terang, headline tengah, kartu pratinjau, bukit teal */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f0f8f9_0%,#ffffff_75%)]">
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 text-center sm:px-6 md:pt-24">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white px-4 py-1.5 text-sm font-semibold text-primary-700 shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-gold-400" aria-hidden="true" />
-            {site.kampus}
-          </span>
-          <h1 className="mx-auto mt-6 max-w-4xl text-5xl font-extrabold leading-[1.05] tracking-tight text-primary-900 sm:text-6xl lg:text-7xl">
-            {site.nama}
-          </h1>
-          <span className="mx-auto mt-6 block h-1 w-16 rounded bg-gold-400" aria-hidden="true" />
-          <p className="mx-auto mt-5 max-w-2xl text-lg font-medium text-primary-700 sm:text-xl">
-            {site.kepanjangan} &mdash; {site.universitas}
-          </p>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-            {site.profilSatuKalimat}
-          </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href="/tentang" varian="emas" besar>
-              Tentang Kami
-            </Button>
-            <Button href="/opini" varian="garis" besar>
-              Baca Opini
-            </Button>
-          </div>
-
-          {/* Kartu pratinjau — slot "mockup produk" pada Referensi 1, diisi data situs sendiri */}
-          <div className="relative mx-auto mt-14 w-full max-w-4xl text-left">
-            <div className="overflow-hidden rounded-2xl bg-white shadow-2xl shadow-primary-900/15 ring-1 ring-primary-900/10 sm:rounded-3xl">
-              {/* Bilah browser */}
-              <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50 px-4 py-3 sm:px-5">
-                <span className="flex gap-1.5" aria-hidden="true">
-                  <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                  <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                  <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-                </span>
-                <span className="mx-auto rounded-full bg-white px-4 py-1 text-xs font-semibold text-slate-500 ring-1 ring-slate-200">
-                  website-kalam.vercel.app
-                </span>
-                <span className="w-12" aria-hidden="true" />
-              </div>
-              {/* Isi pratinjau */}
-              <div className="p-5 sm:p-7">
-                <div className="flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo-kalam.svg" alt="" width={36} height={36} className="h-9 w-9" />
-                  <p className="font-extrabold tracking-tight text-primary-900">{site.nama}</p>
-                </div>
-                <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                  {kegiatanUtama.slice(0, 3).map((k) => (
-                    <div
-                      key={k.nama}
-                      className="rounded-2xl border border-slate-100 bg-primary-50/60 p-4"
-                    >
-                      <p className="font-bold text-primary-900">{k.nama}</p>
-                      <p className="mt-1 text-sm leading-6 text-slate-600">{k.deskripsi}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-slate-100 pt-5">
-                  {sekilasProfil.angka.map((a) => (
-                    <p key={a.label}>
-                      <span className="text-xl font-extrabold tracking-tight text-primary-900">
-                        {a.nilai}
-                      </span>{" "}
-                      <span className="text-sm text-slate-500">{a.label}</span>
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Hero — gaya LSPI: slider foto full-bleed dengan overlay teal, teks di tengah */}
+      <HeroSlider
+        slides={[
+          { src: "/foto-bersama-kalam.svg", alt: "Foto bersama anggota LDK KALAM UPI — PPI 2026" },
+          { src: "/foto-bersama-kalam-2.svg", alt: "Foto bersama anggota LDK KALAM UPI — NGOPI KALAM" },
+        ]}
+      >
+        <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          {site.nama}
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-primary-50 sm:text-xl">
+          {site.profilSatuKalimat}
+        </p>
+        <div className="mt-9">
+          <Button href="/tentang" varian="pucat" besar>
+            Selengkapnya
+          </Button>
         </div>
+      </HeroSlider>
 
-        {/* Bukit teal — ilustrasi bawah hero pada Referensi 1, digambar ulang sesuai palet */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 220"
-          preserveAspectRatio="none"
-          className="block h-28 w-full sm:h-40"
-        >
-          <path
-            d="M0,130 C200,40 420,110 700,70 C980,30 1220,120 1440,60 L1440,220 L0,220 Z"
-            fill="#8ec2c7"
-            opacity="0.5"
-          />
-          <path
-            d="M0,160 C240,90 480,170 720,120 C960,70 1200,165 1440,110 L1440,220 L0,220 Z"
-            fill="#276b75"
-          />
-          <path
-            d="M0,185 C300,130 560,200 840,160 C1120,120 1300,190 1440,155 L1440,220 L0,220 Z"
-            fill="#194350"
-          />
-        </svg>
-      </section>
+      {/* Pita pola geometris Islam — seperti LSPI */}
+      <div aria-hidden="true" className="relative h-16 overflow-hidden bg-primary-950">
+        <IslamicPattern id="pola-pita" className="text-white/15" />
+      </div>
 
-      {/* Strip rutinan — slot "strip logo" pada Referensi 1, diisi nama-nama rutinan */}
-      <section aria-label="Kegiatan rutinan" className="border-b border-slate-100 bg-white py-6">
+      {/* Motto + Visi-Misi — gaya LSPI */}
+      <section className="bg-[#f9fafb] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
-            Kegiatan Rutinan
+          <p className="mx-auto max-w-3xl text-center text-2xl font-bold leading-snug tracking-tight text-primary-900 md:text-[2rem] md:leading-[1.3]">
+            &ldquo;{visiMisiTahunIni.visi.butir[0]}&rdquo;
           </p>
-          <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
-            {kegiatanRutinan.map((nama) => (
-              <li key={nama} className="text-sm font-bold text-slate-500">
-                {nama}
-              </li>
-            ))}
-          </ul>
+          <span className="mx-auto mt-6 block h-1.5 w-16 rounded-full bg-gold-400" aria-hidden="true" />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {/* Visi */}
+            <article className="rounded-2xl border-t-4 border-primary-800 bg-white p-7 shadow-[0_2px_16px_rgba(25,67,80,0.07)] sm:p-8">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e5ecef] text-primary-800" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+              <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-primary-900">Visi Kami</h2>
+              <ul className="mt-4 space-y-3">
+                {visiMisiTahunIni.visi.butir.map((b) => (
+                  <li key={b} className="text-base leading-7 text-slate-600">
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </article>
+            {/* Misi */}
+            <article className="rounded-2xl border-t-4 border-primary-800 bg-white p-7 shadow-[0_2px_16px_rgba(25,67,80,0.07)] sm:p-8">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e5ecef] text-primary-800" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="1" fill="currentColor" />
+                </svg>
+              </span>
+              <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-primary-900">Misi Kami</h2>
+              <ol className="mt-4 space-y-3">
+                {visiMisiTahunIni.misi.butir.map((b, i) => (
+                  <li key={b} className="flex gap-3 text-base leading-7 text-slate-600">
+                    <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e5ecef] text-sm font-bold text-primary-800">
+                      {i + 1}
+                    </span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          </div>
         </div>
       </section>
 
-      {/* Sekilas profil */}
-      <Section id="profil" judul="Sekilas Profil" nada="krem">
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          <div>
-            <p className="text-lg leading-8 text-slate-700">{sekilasProfil.paragraf}</p>
-            <div className="mt-8">
-              <Button href="/profil" varian="garis">
-                Lihat Profil &amp; Struktur
-              </Button>
-            </div>
+      {/* Opini Terbaru — gaya LSPI */}
+      <section className="bg-[#f9fafb] pb-16 md:pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
+            <header className="max-w-2xl">
+              <h2 className="text-3xl font-extrabold tracking-tight text-primary-900 md:text-[2.5rem] md:leading-[1.15]">
+                Opini Terbaru
+              </h2>
+              <span className="mt-4 block h-1.5 w-16 rounded-full bg-gold-400" aria-hidden="true" />
+              <p className="mt-5 text-lg leading-8 text-slate-600">{pembukaOpini}</p>
+            </header>
+            <Link
+              href="/opini"
+              className="font-bold text-primary-800 hover:text-primary-900 hover:underline"
+            >
+              Lihat Semua Opini &rarr;
+            </Link>
           </div>
-          <div className="grid grid-cols-3 gap-3 sm:gap-4">
-            {sekilasProfil.angka.map((a) => (
-              <StatCard key={a.label} nilai={a.nilai} label={a.label} keterangan={a.keterangan} />
+          <div className="grid gap-6 md:grid-cols-3">
+            {opiniTerbaru.map((o) => (
+              <OpiniCard key={o.slug} opini={o} />
             ))}
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Kegiatan utama */}
+      {/* Kegiatan utama — gaya datar LSPI */}
       <Section
         id="kegiatan"
         judul="Kegiatan Utama"
         subjudul="Agenda rutin yang menjadi ruang belajar, berdiskusi, dan berkarya bersama."
       >
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {kegiatanUtama.map((k) => (
-            <Card key={k.nama} className="border-l-4 border-l-gold-400">
-              <h3 className="text-xl font-extrabold tracking-tight text-primary-900">{k.nama}</h3>
-              <p className="mt-2 text-base leading-7 text-slate-600">{k.deskripsi}</p>
-            </Card>
+            <article
+              key={k.nama}
+              className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_2px_16px_rgba(25,67,80,0.07)] transition hover:-translate-y-0.5 hover:shadow-lg"
+            >
+              {k.foto ? (
+                <div className="relative h-44 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={k.foto}
+                    alt={`Foto kegiatan ${k.nama}`}
+                    style={{ objectPosition: k.fotoPosisi ?? "center" }}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="relative h-44 overflow-hidden bg-primary-800">
+                  <IslamicPattern
+                    id={`pola-kegiatan-${k.nama.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                    className="text-white/10"
+                  />
+                </div>
+              )}
+              <div className="p-6">
+                <h3 className="text-xl font-extrabold tracking-tight text-primary-900">{k.nama}</h3>
+                <p className="mt-2 text-base leading-7 text-slate-600">{k.deskripsi}</p>
+              </div>
+            </article>
           ))}
         </div>
       </Section>
 
-      {/* Program kerja besar */}
+      {/* Program kerja besar — gaya datar LSPI */}
       <Section
         id="program"
         judul="Program Kerja Besar"
         subjudul="Program unggulan KALAM yang diselenggarakan setiap periode."
-        nada="hijau"
+        nada="krem"
       >
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {programBesar.map((p) => (
-            <div
+            <article
               key={p.singkatan}
-              className="rounded-3xl border border-primary-700/60 bg-primary-800 p-6 shadow-lg shadow-primary-950/20 transition hover:-translate-y-0.5 hover:shadow-xl sm:p-7"
+              className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_2px_16px_rgba(25,67,80,0.07)] transition hover:-translate-y-0.5 hover:shadow-lg"
             >
-              <p className="text-sm font-bold uppercase tracking-widest text-gold-300">
-                {p.singkatan}
-              </p>
-              <h3 className="mt-2 text-xl font-extrabold tracking-tight text-white">{p.nama}</h3>
-              <p className="mt-2 text-base leading-7 text-primary-100">{p.deskripsi}</p>
-            </div>
+              {p.foto ? (
+                <div className="relative h-48 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.foto}
+                    alt={`Foto ${p.nama}`}
+                    style={{ objectPosition: p.fotoPosisi ?? "center" }}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="relative h-48 overflow-hidden bg-primary-800">
+                  <IslamicPattern
+                    id={`pola-program-${p.singkatan.toLowerCase()}`}
+                    className="text-white/10"
+                  />
+                </div>
+              )}
+              <div className="p-6 sm:p-7">
+                <p className="text-sm font-bold uppercase tracking-widest text-primary-700">
+                  {p.singkatan}
+                </p>
+                <h3 className="mt-2 text-xl font-extrabold tracking-tight text-primary-900">{p.nama}</h3>
+                <p className="mt-2 text-base leading-7 text-slate-600">{p.deskripsi}</p>
+              </div>
+            </article>
           ))}
         </div>
       </Section>

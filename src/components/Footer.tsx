@@ -1,16 +1,21 @@
 import Link from "next/link";
+import IslamicPattern from "@/components/IslamicPattern";
 import { menuNav, site, tautanSosial } from "@/data/site";
 
 export default function Footer() {
   const tahun = new Date().getFullYear();
 
   return (
-    <footer className="border-t-4 border-gold-400 bg-primary-950 text-primary-100">
+    <footer className="bg-primary-950 text-primary-100">
+      {/* Pita pola geometris Islam — seperti LSPI */}
+      <div aria-hidden="true" className="relative h-14 overflow-hidden bg-primary-950">
+        <IslamicPattern id="pola-footer" className="text-white/15" />
+      </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
           <p className="flex items-center gap-3 text-2xl font-extrabold tracking-tight text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-kalam.svg" alt="Logo LDK KALAM UPI" width={44} height={44} className="h-11 w-11" />
+            <img src="/logo-kalam.svg" alt="Logo LDK KALAM UPI" width={31} height={31} className="h-[31px] w-[31px]" />
             {site.nama}
           </p>
           <p className="mt-3 text-sm leading-6 text-primary-200">{site.kepanjangan}</p>

@@ -24,37 +24,37 @@ export const kegiatanUtama: Kegiatan[] = [
   {
     nama: "Dirasah Islamiyyah",
     deskripsi: "Kajian Islam terjadwal untuk memperdalam tsaqofah Islam.",
-  },
-  {
-    nama: "Halqoh",
-    deskripsi: "Pertemuan kelompok kecil untuk mengkaji dan membina pemahaman Islam.",
-  },
-  {
-    nama: "Yasinan",
-    deskripsi: "Pembacaan Surat Yasin bersama sebagai agenda kebersamaan.",
+    foto: "/foto-program/dirasah-islamiyyah.svg",
+    fotoPosisi: "center 35%",
   },
   {
     nama: "NGOPI KALAM",
     deskripsi: "Forum diskusi santai seputar isu keislaman dan kekinian.",
+    foto: "/foto-program/ngopi-kalam.svg",
   },
   {
     nama: "KEKALAM",
     deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    foto: "/foto-program/kekalam.svg",
   },
   {
     nama: "DINAMIKA",
     deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    foto: "/foto-program/dinamika.svg",
   },
   {
     nama: "Re-Divan",
     deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    foto: "/foto-program/re-divan.svg",
   },
   {
-    nama: "Mentoring",
-    deskripsi: "Pembinaan anggota secara berkala.",
+    nama: "KARIMAH",
+    deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    foto: "/foto-program/karimah.svg",
   },
   {
-    nama: "Buletin KAFFAH",
-    deskripsi: "Buletin kajian yang diterbitkan KALAM.",
+    nama: "Dirasah Jama'i",
+    deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    foto: "/foto-program/dirasah-jamai.svg",
   },
 ];

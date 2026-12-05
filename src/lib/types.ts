@@ -31,12 +31,16 @@ export interface Buku {
 export interface Kegiatan {
   nama: string;
   deskripsi: string;
+  foto?: string; // path foto di /public, contoh: "/foto-program/ngopi-kalam.svg"
+  fotoPosisi?: string; // posisi crop foto, contoh: "center 35%"
 }
 
 export interface ProgramBesar {
   singkatan: string;
   nama: string;
   deskripsi: string;
+  foto?: string; // path foto di /public
+  fotoPosisi?: string;
 }
 
 export interface MenuNav {

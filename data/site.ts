@@ -27,12 +27,11 @@ export const menuNav: MenuNav[] = [
   { label: "Visi-Misi", href: "/visi-misi" },
   { label: "Opini", href: "/opini" },
   { label: "Profil & Struktur", href: "/profil" },
-  { label: "Peminjaman Buku", href: "/peminjaman" },
+  { label: "Inventaris", href: "/inventaris" },
 ];
 
-// PLACEHOLDER: ganti URL dengan akun media sosial yang sebenarnya.
 export const tautanSosial: TautanSosial[] = [
-  { nama: "Instagram", url: "https://www.instagram.com/" },
-  { nama: "YouTube", url: "https://www.youtube.com/" },
-  { nama: "TikTok", url: "https://www.tiktok.com/" },
+  { nama: "Instagram", url: "https://www.instagram.com/kalamupi/" },
+  { nama: "YouTube", url: "https://www.youtube.com/@KalamUpiInfo" },
+  { nama: "TikTok", url: "https://www.tiktok.com/@kalamupi" },
 ];
