@@ -58,3 +58,13 @@ export const kegiatanUtama: Kegiatan[] = [
     foto: "/foto-program/dirasah-jamai.svg",
   },
 ];
+
+// Reel Instagram pilihan untuk Beranda. URL memakai permalink bersih (tanpa parameter pelacak).
+// Link kedua dari Gilang ("Rekap Proker") ternyata URL yang sama dengan yang pertama,
+// jadi baru satu reel yang tampil — tambah entri baru di sini kalau sudah ada link reel lainnya.
+export const reelsBeranda: { judul: string; url: string }[] = [
+  {
+    judul: "Profil LDK KALAM UPI",
+    url: "https://www.instagram.com/reel/DPIvp9gkYxG/",
+  },
+];
