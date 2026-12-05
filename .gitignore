@@ -1,0 +1,18 @@
+# dependensi
+/node_modules
+
+# hasil build
+/.next/
+/out/
+
+# lain-lain
+.DS_Store
+*.pem
+*.tsbuildinfo
+npm-debug.log*
+
+# variabel lingkungan (tidak dipakai, tapi jaga-jaga)
+.env*.local
+
+# vercel
+.vercel

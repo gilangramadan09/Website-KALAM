@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- PLACEHOLDER netral untuk kegiatan: ganti dengan foto asli bila perlu -->
+  <rect width="400" height="300" rx="24" fill="#f0f7f3"/>
+  <path d="M120 250 V130 C120 80 160 50 200 50 C240 50 280 80 280 130 V250 Z" fill="#dcede3" stroke="#256b4c" stroke-width="3"/>
+  <path d="M150 250 V135 C150 100 175 78 200 78 C225 78 250 100 250 135 V250 Z" fill="#174432"/>
+  <g stroke="#e0c05a" stroke-width="2.5" fill="none">
+    <rect x="184" y="120" width="32" height="32"/>
+    <rect x="184" y="120" width="32" height="32" transform="rotate(45 200 136)"/>
+  </g>
+  <path d="M60 250 H340" stroke="#256b4c" stroke-width="3" stroke-linecap="round"/>
+</svg>

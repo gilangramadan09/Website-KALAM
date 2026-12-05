@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-slate-800 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-primary-900;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-primary-950;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.gold.500");
+    outline-offset: 2px;
+  }
+}
+
+/* Gaya teks artikel opini (hasil render Markdown) */
+@layer components {
+  .artikel {
+    @apply text-lg leading-8 text-slate-800;
+  }
+  .artikel > * + * {
+    @apply mt-5;
+  }
+  .artikel h2 {
+    @apply mt-10 font-serif text-2xl font-bold text-primary-900;
+  }
+  .artikel h3 {
+    @apply mt-8 font-serif text-xl font-bold text-primary-800;
+  }
+  .artikel a {
+    @apply font-medium text-primary-700 underline underline-offset-4 hover:text-primary-900;
+  }
+  .artikel ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .artikel ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .artikel blockquote {
+    @apply border-l-4 border-gold-400 bg-krem py-2 pl-4 italic text-primary-900;
+  }
+  .artikel hr {
+    @apply my-8 border-primary-100;
+  }
+  .artikel strong {
+    @apply font-semibold text-primary-950;
+  }
+  .artikel code {
+    @apply rounded bg-primary-50 px-1.5 py-0.5 text-base text-primary-900;
+  }
+}

@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Badge from "@/components/Badge";
+import { formatTanggal } from "@/lib/format";
+import { bacaIsiOpini, cariOpini, semuaOpini } from "@/lib/opini";
+
+// Hanya slug yang terdaftar di data/opini/index.ts yang tersedia.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return semuaOpini().map((o) => ({ slug: o.slug }));
+}
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const opini = cariOpini(slug);
+  if (!opini) return { title: "Opini tidak ditemukan" };
+  return { title: opini.judul, description: opini.ringkasan };
+}
+
+export default async function BacaOpini({ params }: Props) {
+  const { slug } = await params;
+  const opini = cariOpini(slug);
+  if (!opini) notFound();
+
+  const isiHtml = bacaIsiOpini(opini.berkas);
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-16">
+      <Link
+        href="/opini"
+        className="inline-flex items-center gap-1 text-base font-medium text-primary-700 hover:text-primary-900 hover:underline"
+      >
+        <span aria-hidden="true">&larr;</span> Semua opini
+      </Link>
+
+      <header className="mt-6">
+        <Badge>{opini.kategori}</Badge>
+        <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-primary-900 sm:text-4xl">
+          {opini.judul}
+        </h1>
+        <p className="mt-4 text-base text-slate-500">
+          Oleh <span className="font-medium text-slate-700">{opini.penulis}</span> &middot;{" "}
+          {formatTanggal(opini.tanggal)}
+        </p>
+        <span className="mt-5 block h-1 w-14 rounded bg-gold-400" aria-hidden="true" />
+      </header>
+
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/placeholder/opini.svg"
+        alt=""
+        width={400}
+        height={300}
+        className="mt-8 h-auto w-full rounded-2xl"
+      />
+
+      {/* Isi berasal dari file Markdown milik pengurus (bukan input pengunjung). */}
+      <div className="artikel mt-8" dangerouslySetInnerHTML={{ __html: isiHtml }} />
+
+      <div className="mt-12 border-t border-primary-100 pt-6">
+        <Link href="/opini" className="font-semibold text-primary-700 hover:underline">
+          &larr; Kembali ke daftar opini
+        </Link>
+      </div>
+    </article>
+  );
+}
