@@ -35,10 +35,10 @@ export default function Peminjaman() {
           {langkah.map((l, i) => (
             <li key={l.judul}>
               <Card className="h-full">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-800 font-serif text-lg font-bold text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-800 font-sans text-lg font-bold text-white">
                   {i + 1}
                 </span>
-                <h3 className="mt-3 font-serif text-lg font-bold text-primary-900">{l.judul}</h3>
+                <h3 className="mt-3 font-sans text-lg font-bold text-primary-900">{l.judul}</h3>
                 <p className="mt-1 text-base leading-7 text-slate-600">{l.isi}</p>
               </Card>
             </li>
@@ -55,7 +55,7 @@ export default function Peminjaman() {
                   <Badge nada="abu">{b.kategori}</Badge>
                   <Badge nada={b.status === "Tersedia" ? "hijau" : "emas"}>{b.status}</Badge>
                 </div>
-                <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-primary-900">
+                <h3 className="mt-3 font-sans text-lg font-bold leading-snug text-primary-900">
                   {b.judul}
                 </h3>
                 <p className="mt-1 text-base text-slate-600">{b.penulis}</p>
@@ -67,7 +67,7 @@ export default function Peminjaman() {
 
       <Section nada="hijau">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold text-white">Siap meminjam?</h2>
+          <h2 className="font-sans text-3xl font-bold text-white">Siap meminjam?</h2>
           <p className="mt-3 text-lg text-primary-100">
             Pilih buku yang berstatus Tersedia, lalu isi formulir peminjaman.
           </p>

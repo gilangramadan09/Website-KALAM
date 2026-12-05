@@ -13,10 +13,14 @@ interface ButtonProps {
 }
 
 const gayaVarian: Record<Varian, string> = {
-  utama: "bg-primary-700 text-white hover:bg-primary-800",
-  emas: "bg-gold-400 text-primary-950 hover:bg-gold-300",
-  garis: "border-2 border-primary-700 text-primary-800 hover:bg-primary-50",
-  garisTerang: "border-2 border-white/70 text-white hover:bg-white/10",
+  utama:
+    "bg-primary-700 text-white shadow-md shadow-primary-900/20 hover:-translate-y-0.5 hover:bg-primary-800 hover:shadow-lg",
+  emas:
+    "bg-gold-400 text-primary-950 shadow-md shadow-gold-500/30 hover:-translate-y-0.5 hover:bg-gold-300 hover:shadow-lg",
+  garis:
+    "border-2 border-primary-700 bg-white text-primary-800 shadow-sm hover:-translate-y-0.5 hover:bg-primary-50 hover:shadow-md",
+  garisTerang:
+    "border-2 border-white/70 text-white hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-lg",
 };
 
 export default function Button({
@@ -27,7 +31,7 @@ export default function Button({
   eksternal = false,
   className = "",
 }: ButtonProps) {
-  const kelas = `inline-flex items-center justify-center rounded-full text-center font-semibold transition ${
+  const kelas = `inline-flex items-center justify-center rounded-full text-center font-bold transition-all active:scale-[0.98] ${
     besar ? "px-8 py-4 text-lg" : "px-6 py-3 text-base"
   } ${gayaVarian[varian]} ${className}`;
 

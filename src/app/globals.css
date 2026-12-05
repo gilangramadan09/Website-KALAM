@@ -9,13 +9,13 @@
   }
 
   body {
-    @apply bg-white text-slate-800 antialiased;
+    @apply bg-white font-sans text-slate-800 antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-serif text-primary-900;
+    @apply font-sans font-extrabold tracking-tight text-primary-900;
   }
 
   ::selection {
@@ -37,10 +37,10 @@
     @apply mt-5;
   }
   .artikel h2 {
-    @apply mt-10 font-serif text-2xl font-bold text-primary-900;
+    @apply mt-10 font-sans text-2xl font-bold text-primary-900;
   }
   .artikel h3 {
-    @apply mt-8 font-serif text-xl font-bold text-primary-800;
+    @apply mt-8 font-sans text-xl font-bold text-primary-800;
   }
   .artikel a {
     @apply font-medium text-primary-700 underline underline-offset-4 hover:text-primary-900;

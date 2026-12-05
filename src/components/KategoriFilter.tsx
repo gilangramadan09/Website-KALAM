@@ -31,10 +31,10 @@ export default function KategoriFilter({ daftar, kategori }: KategoriFilterProps
             type="button"
             onClick={() => setAktif(p)}
             aria-pressed={aktif === p}
-            className={`shrink-0 rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition ${
+            className={`shrink-0 rounded-full border-2 px-5 py-2.5 text-sm font-bold transition ${
               aktif === p
-                ? "border-primary-800 bg-primary-800 text-white"
-                : "border-primary-200 bg-white text-primary-800 hover:border-primary-400"
+                ? "border-primary-800 bg-primary-800 text-white shadow-md shadow-primary-900/20"
+                : "border-primary-200 bg-white text-primary-800 shadow-sm hover:border-primary-400"
             }`}
           >
             {p}

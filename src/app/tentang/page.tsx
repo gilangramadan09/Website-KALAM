@@ -28,7 +28,7 @@ export default function Tentang() {
               <p className="text-sm font-semibold uppercase tracking-wide text-gold-600">
                 {s.tanggal}
               </p>
-              <h3 className="mt-1 font-serif text-xl font-bold text-primary-900">{s.judul}</h3>
+              <h3 className="mt-1 font-sans text-xl font-bold text-primary-900">{s.judul}</h3>
               <p className="mt-1 text-base text-slate-600">{s.isi}</p>
             </li>
           ))}
@@ -52,7 +52,7 @@ export default function Tentang() {
         <ol className="space-y-4">
           {tujuan.butir.map((t, i) => (
             <li key={t} className="flex gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-800 font-serif text-base font-bold text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-800 font-sans text-base font-bold text-white">
                 {String.fromCharCode(97 + i)}
               </span>
               <p className="pt-1 text-lg leading-8 text-slate-700">{t}</p>
@@ -66,7 +66,7 @@ export default function Tentang() {
           {programBesar.map((p) => (
             <Card key={p.singkatan}>
               <p className="text-sm font-bold uppercase tracking-widest text-gold-600">{p.singkatan}</p>
-              <h3 className="mt-1 font-serif text-xl font-bold text-primary-900">{p.nama}</h3>
+              <h3 className="mt-1 font-sans text-xl font-bold text-primary-900">{p.nama}</h3>
               <p className="mt-2 text-base leading-7 text-slate-600">{p.deskripsi}</p>
             </Card>
           ))}
@@ -78,7 +78,7 @@ export default function Tentang() {
           {kegiatanRutinan.map((k) => (
             <li
               key={k}
-              className="rounded-xl border border-primary-100 bg-primary-50 px-4 py-4 text-center text-base font-semibold text-primary-900"
+              className="rounded-2xl border border-primary-100 bg-primary-50 px-4 py-4 text-center text-base font-bold text-primary-900 shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
             >
               {k}
             </li>

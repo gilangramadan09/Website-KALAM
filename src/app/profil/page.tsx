@@ -41,7 +41,7 @@ export default function Profil() {
         />
 
         <Card className="mt-10">
-          <h3 className="font-serif text-xl font-bold text-primary-900">Keterangan</h3>
+          <h3 className="font-sans text-xl font-bold text-primary-900">Keterangan</h3>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-slate-700">
             {catatanStruktur.map((c) => (
               <li key={c}>{c}</li>

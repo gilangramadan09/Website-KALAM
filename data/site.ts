@@ -27,7 +27,6 @@ export const menuNav: MenuNav[] = [
   { label: "Visi-Misi", href: "/visi-misi" },
   { label: "Opini", href: "/opini" },
   { label: "Profil & Struktur", href: "/profil" },
-  { label: "Dashboard", href: "/dashboard" },
   { label: "Peminjaman Buku", href: "/peminjaman" },
 ];
 

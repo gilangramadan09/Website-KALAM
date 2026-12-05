@@ -2,8 +2,8 @@ import type { ProgramBesar, Sejarah } from "@/lib/types";
 
 // =====================================================================
 // DATA HALAMAN TENTANG
-// Program Kerja Besar dan Kegiatan Rutinan juga dipakai di Beranda,
-// Profil, dan Dashboard, jadi cukup diedit di sini.
+// Program Kerja Besar dan Kegiatan Rutinan juga dipakai di Beranda
+// dan Profil, jadi cukup diedit di sini.
 // =====================================================================
 
 export const profilRingkas =
@@ -67,7 +67,7 @@ export const programBesar: ProgramBesar[] = [
   },
 ];
 
-// Nama-nama kegiatan rutinan (dihitung otomatis di Dashboard).
+// Nama-nama kegiatan rutinan.
 export const kegiatanRutinan: string[] = [
   "NGOPI KALAM",
   "KEKALAM",

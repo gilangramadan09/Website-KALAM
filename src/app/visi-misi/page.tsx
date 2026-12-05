@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 function DaftarButir({ judul, data }: { judul: string; data: Butir }) {
   return (
     <div>
-      <h3 className="font-serif text-xl font-bold text-primary-900">
+      <h3 className="font-sans text-xl font-bold text-primary-900">
         {judul}
         {data.rujukan && (
           <span className="ml-2 text-base font-medium text-gold-600">({data.rujukan})</span>
@@ -42,11 +42,11 @@ function Blok({ blok, nada }: { blok: BlokVisiMisi; nada: "putih" | "krem" }) {
     <Section id={blok.id} nada={nada}>
       <div className="mb-8 max-w-2xl">
         <Badge nada="emas">{blok.label}</Badge>
-        <h2 className="mt-3 font-serif text-3xl font-bold text-primary-900 md:text-4xl">{blok.judul}</h2>
+        <h2 className="mt-3 font-sans text-3xl font-bold text-primary-900 md:text-4xl">{blok.judul}</h2>
         <span className="mt-3 block h-1 w-14 rounded bg-gold-400" aria-hidden="true" />
         <p className="mt-4 text-lg text-slate-600">{blok.keterangan}</p>
       </div>
-      <div className="space-y-10 rounded-2xl border border-primary-100 bg-white p-5 shadow-sm sm:p-8">
+      <div className="space-y-10 rounded-3xl border border-primary-100 bg-white p-6 shadow-[0_2px_16px_rgba(25,67,80,0.06)] sm:p-10">
         <DaftarButir judul="Visi" data={blok.visi} />
         <DaftarButir judul="Misi" data={blok.misi} />
       </div>

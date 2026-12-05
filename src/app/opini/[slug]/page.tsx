@@ -39,7 +39,7 @@ export default async function BacaOpini({ params }: Props) {
 
       <header className="mt-6">
         <Badge>{opini.kategori}</Badge>
-        <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-primary-900 sm:text-4xl">
+        <h1 className="mt-4 font-sans text-3xl font-bold leading-tight text-primary-900 sm:text-4xl">
           {opini.judul}
         </h1>
         <p className="mt-4 text-base text-slate-500">
@@ -55,7 +55,7 @@ export default async function BacaOpini({ params }: Props) {
         alt=""
         width={400}
         height={300}
-        className="mt-8 h-auto w-full rounded-2xl"
+        className="mt-8 h-auto w-full rounded-3xl shadow-[0_8px_32px_rgba(25,67,80,0.12)]"
       />
 
       {/* Isi berasal dari file Markdown milik pengurus (bukan input pengunjung). */}

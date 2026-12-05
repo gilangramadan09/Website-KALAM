@@ -5,19 +5,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Hijau tua (warna utama)
+        // Teal gelap (warna utama). Base colour #194350 di 800.
         primary: {
-          50: "#f0f7f3",
-          100: "#dcede3",
-          200: "#b9dbc8",
-          300: "#8bc2a4",
-          400: "#57a37b",
-          500: "#348660",
-          600: "#256b4c",
-          700: "#1d563e",
-          800: "#174432",
-          900: "#0f3324",
-          950: "#082017",
+          50: "#f0f8f9",
+          100: "#dcecee",
+          200: "#bcdcdc",
+          300: "#8ec2c7",
+          400: "#5aa2a9",
+          500: "#37848d",
+          600: "#276b75",
+          700: "#1f5761",
+          800: "#194350",
+          900: "#122f3a",
+          950: "#0a1e26",
         },
         // Emas (aksen, dipakai secukupnya)
         gold: {
@@ -32,7 +32,10 @@ const config: Config = {
         krem: "#faf8f2",
       },
       fontFamily: {
+        // Montserrat (dimuat lewat next/font/google di layout.tsx)
+        // dipakai untuk body maupun heading.
         sans: [
+          "var(--font-montserrat)",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -42,7 +45,6 @@ const config: Config = {
           "Arial",
           "sans-serif",
         ],
-        serif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
       },
     },
   },

@@ -1,5 +1,4 @@
 import type { Kegiatan } from "@/lib/types";
-import { dashboard } from "@/data/dashboard";
 
 // =====================================================================
 // DATA BERANDA
@@ -7,12 +6,16 @@ import { dashboard } from "@/data/dashboard";
 // Deskripsi kegiatan di bawah bersifat sementara. Silakan sesuaikan.
 // =====================================================================
 
+// Angka ringkas beranda, ditulis manual di sini.
+const totalAnggota = "80+";
+const jumlahDepartemen = 3;
+
 export const sekilasProfil = {
   paragraf:
     "LDK KALAM UPI adalah organisasi dakwah kampus berbasis kajian Islam di UPI Kampus Bumi Siliwangi. Dengan anggota lebih dari 80 mahasiswa, KALAM bergerak melalui tiga departemen: DKK, DIK, dan DPP.",
   angka: [
-    { nilai: dashboard.totalAnggota, label: "Anggota" },
-    { nilai: String(dashboard.jumlahDepartemen), label: "Departemen", keterangan: "DKK, DIK, DPP" },
+    { nilai: totalAnggota, label: "Anggota" },
+    { nilai: String(jumlahDepartemen), label: "Departemen", keterangan: "DKK, DIK, DPP" },
     { nilai: "1998", label: "Berawal sejak" },
   ],
 };

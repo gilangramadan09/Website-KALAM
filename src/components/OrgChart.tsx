@@ -12,11 +12,11 @@ interface OrgChartProps {
 // Kotak jabatan
 function Kotak({ node, utama = false }: { node: NodeJabatan; utama?: boolean }) {
   const gaya = utama
-    ? "border-gold-400 bg-primary-800 text-white"
-    : "border-primary-200 bg-white text-primary-900";
+    ? "border-gold-400 bg-primary-800 text-white shadow-lg shadow-primary-950/30"
+    : "border-primary-200 bg-white text-primary-900 shadow-sm";
   return (
-    <div className={`rounded-xl border-2 px-4 py-3 text-center shadow-sm ${gaya}`}>
-      <p className="font-serif text-base font-bold">{node.jabatan}</p>
+    <div className={`rounded-2xl border-2 px-4 py-3.5 text-center ${gaya}`}>
+      <p className="text-base font-extrabold tracking-tight">{node.jabatan}</p>
       {node.nama && <p className="mt-0.5 text-sm font-medium">{node.nama}</p>}
       {node.periode && <p className="text-xs opacity-80">Periode {node.periode}</p>}
     </div>
@@ -38,12 +38,12 @@ function GrupDepartemen({
   const bingkai = jenis === "rijal" ? "border-primary-300 bg-primary-50" : "border-gold-300 bg-gold-50";
   const chip = jenis === "rijal" ? "bg-primary-700 text-white" : "bg-gold-600 text-white";
   return (
-    <div className={`rounded-xl border-2 border-dashed p-3 ${bingkai}`}>
-      <p className="text-center text-sm font-bold text-primary-900">{judul}</p>
+    <div className={`rounded-2xl border-2 border-dashed p-4 shadow-sm ${bingkai}`}>
+      <p className="text-center text-sm font-extrabold tracking-tight text-primary-900">{judul}</p>
       <p className="mb-3 text-center text-xs text-slate-600">{keterangan}</p>
       <ul className="grid grid-cols-3 gap-2">
         {departemen.map((d) => (
-          <li key={d} className={`rounded-lg px-2 py-2 text-center text-sm font-bold ${chip}`}>
+          <li key={d} className={`rounded-xl px-2 py-2.5 text-center text-sm font-bold shadow-sm ${chip}`}>
             {d}
           </li>
         ))}
