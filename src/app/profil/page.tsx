@@ -6,7 +6,8 @@ import Section from "@/components/Section";
 import {
   bendaharaUmum,
   catatanStruktur,
-  departemen,
+  departemenNisa,
+  departemenRijal,
   ketuaAnNisa,
   ketuaUmum,
   sekretarisJenderal,
@@ -37,7 +38,8 @@ export default function Profil() {
           sekretarisJenderal={sekretarisJenderal}
           bendaharaUmum={bendaharaUmum}
           ketuaAnNisa={ketuaAnNisa}
-          departemen={departemen}
+          departemenRijal={departemenRijal}
+          departemenNisa={departemenNisa}
         />
 
         <Card className="mt-10">

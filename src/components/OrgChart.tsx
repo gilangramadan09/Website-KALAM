@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
-import type { NodeJabatan } from "@/lib/types";
+import type { Departemen, NodeJabatan } from "@/lib/types";
 
 interface OrgChartProps {
   ketuaUmum: NodeJabatan;
   sekretarisJenderal: NodeJabatan;
   bendaharaUmum: NodeJabatan;
   ketuaAnNisa: NodeJabatan;
-  departemen: readonly string[];
+  departemenRijal: readonly Departemen[];
+  departemenNisa: readonly Departemen[];
 }
 
 // Kotak jabatan
@@ -33,7 +34,7 @@ function GrupDepartemen({
   judul: string;
   keterangan: string;
   jenis: "rijal" | "nisa";
-  departemen: readonly string[];
+  departemen: readonly Departemen[];
 }) {
   const bingkai = jenis === "rijal" ? "border-primary-300 bg-primary-50" : "border-gold-300 bg-gold-50";
   const chip = jenis === "rijal" ? "bg-primary-700 text-white" : "bg-gold-600 text-white";
@@ -43,8 +44,9 @@ function GrupDepartemen({
       <p className="mb-3 text-center text-xs text-slate-600">{keterangan}</p>
       <ul className="grid grid-cols-3 gap-2">
         {departemen.map((d) => (
-          <li key={d} className={`rounded-xl px-2 py-2.5 text-center text-sm font-bold shadow-sm ${chip}`}>
-            {d}
+          <li key={d.singkatan} className={`rounded-xl px-2 py-2.5 text-center shadow-sm ${chip}`}>
+            <p className="text-sm font-bold leading-tight">{d.label}</p>
+            {d.kepala && <p className="mt-0.5 text-[11px] font-medium leading-tight opacity-90">{d.kepala}</p>}
           </li>
         ))}
       </ul>
@@ -90,7 +92,8 @@ export default function OrgChart({
   sekretarisJenderal,
   bendaharaUmum,
   ketuaAnNisa,
-  departemen,
+  departemenRijal,
+  departemenNisa,
 }: OrgChartProps) {
   return (
     <div role="group" aria-label="Bagan struktur organisasi LDK KALAM UPI">
@@ -115,7 +118,7 @@ export default function OrgChart({
             judul="DKK / DIK / DPP (Ikhwan)"
             keterangan="Jalur Rijal. Dibawahi langsung Ketua Umum."
             jenis="rijal"
-            departemen={departemen}
+            departemen={departemenRijal}
           />
         </Cabang>
 
@@ -126,7 +129,7 @@ export default function OrgChart({
             judul="DKK / DIK / DPP (Akhwat)"
             keterangan="Jalur Nisa. Dibawahi langsung Ketua Divisi An-Nisa."
             jenis="nisa"
-            departemen={departemen}
+            departemen={departemenNisa}
           />
         </Cabang>
       </ul>

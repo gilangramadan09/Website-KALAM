@@ -75,6 +75,13 @@ export interface NodeJabatan {
   periode?: string;
 }
 
+// Satu departemen: label tampil di bagan, kepala = nama ketua departemen (boleh kosong).
+export interface Departemen {
+  singkatan: string;
+  label: string;
+  kepala?: string;
+}
+
 export interface Butir {
   rujukan?: string; // contoh: "Pasal 7"
   butir: string[];
