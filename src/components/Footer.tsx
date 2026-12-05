@@ -8,7 +8,11 @@ export default function Footer() {
     <footer className="bg-primary-950 text-primary-100">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <p className="font-serif text-2xl font-bold text-white">{site.nama}</p>
+          <p className="flex items-center gap-3 font-serif text-2xl font-bold text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-kalam.svg" alt="Logo LDK KALAM UPI" width={40} height={40} className="h-10 w-10" />
+            {site.nama}
+          </p>
           <p className="mt-2 text-sm text-primary-200">{site.kepanjangan}</p>
           <address className="mt-4 text-sm not-italic leading-6 text-primary-200">
             {site.alamat}

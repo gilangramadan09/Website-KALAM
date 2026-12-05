@@ -36,7 +36,7 @@ export default function Beranda() {
           </div>
           <div className="mx-auto w-56 sm:w-72 md:w-full md:max-w-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/placeholder/hero.svg" alt="" width={400} height={400} className="h-auto w-full" />
+            <img src="/logo-kalam.svg" alt="Logo LDK KALAM UPI" width={522} height={520} className="h-auto w-full" />
           </div>
         </div>
       </section>
