@@ -26,6 +26,7 @@ export interface Buku {
   penulis: string;
   kategori: string;
   status: StatusBuku;
+  cover?: string; // URL cover eksternal (Open Library / Google Books); kosong = tanpa cover
 }
 
 export interface Kegiatan {

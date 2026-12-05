@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Badge from "@/components/Badge";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
+import KatalogBuku from "@/components/KatalogBuku";
 import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import { katalogBuku } from "@/data/buku";
@@ -31,22 +31,7 @@ export default function Inventaris() {
       />
 
       <Section judul="Katalog Buku">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {katalogBuku.map((b) => (
-            <li key={b.id}>
-              <Card className="flex h-full flex-col">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge nada="abu">{b.kategori}</Badge>
-                  <Badge nada={b.status === "Tersedia" ? "hijau" : "emas"}>{b.status}</Badge>
-                </div>
-                <h3 className="mt-3 font-sans text-lg font-bold leading-snug text-primary-900">
-                  {b.judul}
-                </h3>
-                <p className="mt-1 text-base text-slate-600">{b.penulis}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
+        <KatalogBuku buku={katalogBuku} />
       </Section>
 
       <Section judul="Peminjaman Buku" nada="krem">
