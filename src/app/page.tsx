@@ -8,7 +8,7 @@ import VideoKalam from "@/components/VideoKalam";
 import { pembukaOpini } from "@/data/opini";
 import { semuaOpini } from "@/lib/opini";
 import { site } from "@/data/site";
-import { kegiatanUtama, videoBeranda } from "@/data/beranda";
+import { kegiatanUtama, mottoBeranda, videoBeranda } from "@/data/beranda";
 import { programBesar } from "@/data/tentang";
 import { visiMisiTahunIni } from "@/data/visi-misi";
 
@@ -46,7 +46,9 @@ export default function Beranda() {
       <section className="bg-[#f9fafb] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="mx-auto max-w-3xl text-center text-2xl font-bold leading-snug tracking-tight text-primary-900 md:text-[2rem] md:leading-[1.3]">
-            &ldquo;{visiMisiTahunIni.visi.butir[0]}&rdquo;
+            {mottoBeranda.awal}
+            <span className="font-extrabold text-gold-500">{mottoBeranda.sorotan}</span>
+            {mottoBeranda.akhir}
           </p>
           <span className="mx-auto mt-6 block h-1.5 w-16 rounded-full bg-gold-400" aria-hidden="true" />
           <div className="mt-12 grid gap-6 md:grid-cols-2">

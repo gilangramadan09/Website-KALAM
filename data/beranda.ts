@@ -20,6 +20,14 @@ export const sekilasProfil = {
   ],
 };
 
+// Motto Beranda — kutipan pengantar di atas kartu Visi-Misi (tanpa tanda
+// kutip). "sorotan" ditampilkan tebal berwarna emas sebagai klimaks kalimat.
+export const mottoBeranda = {
+  awal: "Setiap pengemban dakwah Islam harus memiliki kesadaran penuh, keikhlasan semata-mata karena Allah, serta keteguhan prinsip yang tidak pernah goyah dalam menghadapi berbagai rintangan demi ",
+  sorotan: "melanjutkan kehidupan Islam",
+  akhir: " (Isti'nāf al-Ḥayāh al-Islāmiyyah)",
+};
+
 export const kegiatanUtama: Kegiatan[] = [
   {
     nama: "Dirasah Islamiyyah",
