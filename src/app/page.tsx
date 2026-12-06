@@ -1,13 +1,13 @@
 import Link from "next/link";
 import Button from "@/components/Button";
 import HeroSlider from "@/components/HeroSlider";
-import InstagramReel from "@/components/InstagramReel";
 import IslamicPattern from "@/components/IslamicPattern";
 import OpiniCard from "@/components/OpiniCard";
 import Section from "@/components/Section";
+import VideoKalam from "@/components/VideoKalam";
 import { daftarOpini, pembukaOpini } from "@/data/opini";
 import { site } from "@/data/site";
-import { kegiatanUtama, reelsBeranda } from "@/data/beranda";
+import { kegiatanUtama, videoBeranda } from "@/data/beranda";
 import { programBesar } from "@/data/tentang";
 import { visiMisiTahunIni } from "@/data/visi-misi";
 
@@ -117,17 +117,17 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* Video KALAM — Reel Instagram pilihan */}
+      {/* Tentang Kami — dua video pilihan */}
       <section className="bg-white pb-16 md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
             <header className="max-w-2xl">
               <h2 className="text-3xl font-extrabold tracking-tight text-primary-900 md:text-[2.5rem] md:leading-[1.15]">
-                Video KALAM
+                Tentang Kami
               </h2>
               <span className="mt-4 block h-1.5 w-16 rounded-full bg-gold-400" aria-hidden="true" />
               <p className="mt-5 text-lg leading-8 text-slate-600">
-                Tonton langsung dari Instagram @kalamupi.
+                Kenali KALAM lewat dua video ini — putar langsung di sini, atau buka di Instagram.
               </p>
             </header>
             <a
@@ -139,9 +139,15 @@ export default function Beranda() {
               Lihat Instagram &rarr;
             </a>
           </div>
-          <div className={reelsBeranda.length > 1 ? "grid gap-6 md:grid-cols-2" : ""}>
-            {reelsBeranda.map((r) => (
-              <InstagramReel key={r.url} judul={r.judul} url={r.url} />
+          <div className="grid gap-6 md:grid-cols-2">
+            {videoBeranda.map((v) => (
+              <VideoKalam
+                key={v.label}
+                label={v.label}
+                videoUrl={v.videoUrl}
+                poster={v.poster}
+                instagramUrl={v.instagramUrl}
+              />
             ))}
           </div>
         </div>

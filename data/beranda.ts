@@ -59,12 +59,20 @@ export const kegiatanUtama: Kegiatan[] = [
   },
 ];
 
-// Reel Instagram pilihan untuk Beranda. URL memakai permalink bersih (tanpa parameter pelacak).
-// Link kedua dari Gilang ("Rekap Proker") ternyata URL yang sama dengan yang pertama,
-// jadi baru satu reel yang tampil — tambah entri baru di sini kalau sudah ada link reel lainnya.
-export const reelsBeranda: { judul: string; url: string }[] = [
+// Video pilihan untuk Beranda (bagian "Tentang Kami"). File video di-host di
+// Google Drive KALAM (dibagikan publik) supaya tampil bersih tanpa
+// embel-embel kartu Instagram; poster berupa SVG berisi gambar sampul.
+export const videoBeranda: { label: string; videoUrl: string; poster: string; instagramUrl: string }[] = [
   {
-    judul: "Profil LDK KALAM UPI",
-    url: "https://www.instagram.com/reel/DPIvp9gkYxG/",
+    label: "Rekap Program Kerja",
+    videoUrl: "https://drive.google.com/uc?id=1b5zHrR7zDAEvOIM1upb3DwjjMLp3MMaH&export=download",
+    poster: "/poster-rekap.svg",
+    instagramUrl: "https://www.instagram.com/reel/DPIwl8ska9O/",
+  },
+  {
+    label: "Rekap Profil LDK KALAM",
+    videoUrl: "https://drive.google.com/uc?id=1Nf6yx-ZAjr4hFHF4P2WegTaOfVkzO1OG&export=download",
+    poster: "/poster-profil.svg",
+    instagramUrl: "https://www.instagram.com/reel/DPIvp9gkYxG/",
   },
 ];
