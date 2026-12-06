@@ -130,7 +130,7 @@ export default function Beranda() {
               </h2>
               <span className="mt-4 block h-1.5 w-16 rounded-full bg-gold-400" aria-hidden="true" />
               <p className="mt-5 text-lg leading-8 text-slate-600">
-                Kenali KALAM lewat dua video ini — putar langsung di sini, atau buka di Instagram.
+                Yuk kenali KALAM lewat dua video di sini, atau langsung buka di Instagram.
               </p>
             </header>
             <a
