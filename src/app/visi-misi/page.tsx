@@ -59,7 +59,7 @@ export default function VisiMisi() {
     <>
       <PageHeader
         judul="Visi-Misi"
-        subjudul="Dua blok terpisah: arah jangka panjang menurut AD/ART, dan arah tahun kepengurusan 2026."
+        subjudul="Visi & Misi jangka Panjang dan arah kepengurusan 2026"
       />
       <Blok blok={visiMisiJangkaPanjang} nada="putih" />
       <Blok blok={visiMisiTahunIni} nada="krem" />
