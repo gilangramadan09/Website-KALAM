@@ -76,7 +76,7 @@ export default async function GambarOpini({
               display: "flex",
               alignItems: "center",
               gap: 12,
-              backgroundColor: "rgba(10,30,38,0.75)",
+              backgroundColor: "rgba(25,67,80,0.85)",
               borderRadius: 999,
               padding: "10px 22px",
             }}
@@ -113,7 +113,7 @@ export default async function GambarOpini({
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              backgroundColor: "rgba(10,30,38,0.82)",
+              backgroundColor: "rgba(25,67,80,0.88)",
               padding: "20px 48px",
             }}
           >
