@@ -82,7 +82,7 @@ export const daftarOpini: OpiniMeta[] = [
     ringkasan:
       "Hakikat kebangkitan manusia bergantung pada pemikirannya mengenai hidup, alam semesta, dan eksistensi manusia. Sebuah perbandingan tiga pandangan hidup — Kapitalisme-Sekularisme, Komunisme-Sosialisme, dan Islam-Tauhid — tentang mana yang mampu membawa kebangkitan yang nyata.",
     kategori: "Keislaman",
-    sampul: "/opini-sampul-mengapa-peradaban.svg",
+    sampul: "/opini-sampul-mengapa-peradaban-foto.svg",
     berkas: "mengapa-suatu-peradaban-bisa-bangkit.md",
   },
 ];
