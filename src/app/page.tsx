@@ -2,6 +2,8 @@ import Link from "next/link";
 import Button from "@/components/Button";
 import HeroSlider from "@/components/HeroSlider";
 import IslamicPattern from "@/components/IslamicPattern";
+import KartuProgram from "@/components/KartuProgram";
+import { detailProgramBesar, detailRutinan } from "@/data/program-detail";
 import OpiniCard from "@/components/OpiniCard";
 import Section from "@/components/Section";
 import VideoKalam from "@/components/VideoKalam";
@@ -164,33 +166,7 @@ export default function Beranda() {
       >
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {kegiatanUtama.map((k) => (
-            <article
-              key={k.nama}
-              className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_2px_16px_rgba(25,67,80,0.07)] transition hover:-translate-y-0.5 hover:shadow-lg"
-            >
-              {k.foto ? (
-                <div className="relative h-44 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={k.foto}
-                    alt={`Foto kegiatan ${k.nama}`}
-                    style={{ objectPosition: k.fotoPosisi ?? "center" }}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="relative h-44 overflow-hidden bg-primary-800">
-                  <IslamicPattern
-                    id={`pola-kegiatan-${k.nama.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                    className="text-white/10"
-                  />
-                </div>
-              )}
-              <div className="p-6">
-                <h3 className="text-xl font-extrabold tracking-tight text-primary-900">{k.nama}</h3>
-                <p className="mt-2 text-base leading-7 text-slate-600">{k.deskripsi}</p>
-              </div>
-            </article>
+            <KartuProgram key={k.nama} detail={detailRutinan(k)} varian="rutinan" />
           ))}
         </div>
       </Section>
@@ -204,36 +180,7 @@ export default function Beranda() {
       >
         <div className="grid gap-6 sm:grid-cols-2">
           {programBesar.map((p) => (
-            <article
-              key={p.singkatan}
-              className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_2px_16px_rgba(25,67,80,0.07)] transition hover:-translate-y-0.5 hover:shadow-lg"
-            >
-              {p.foto ? (
-                <div className="relative h-48 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.foto}
-                    alt={`Foto ${p.nama}`}
-                    style={{ objectPosition: p.fotoPosisi ?? "center" }}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="relative h-48 overflow-hidden bg-primary-800">
-                  <IslamicPattern
-                    id={`pola-program-${p.singkatan.toLowerCase()}`}
-                    className="text-white/10"
-                  />
-                </div>
-              )}
-              <div className="p-6 sm:p-7">
-                <p className="text-sm font-bold uppercase tracking-widest text-primary-700">
-                  {p.singkatan}
-                </p>
-                <h3 className="mt-2 text-xl font-extrabold tracking-tight text-primary-900">{p.nama}</h3>
-                <p className="mt-2 text-base leading-7 text-slate-600">{p.deskripsi}</p>
-              </div>
-            </article>
+            <KartuProgram key={p.singkatan} detail={detailProgramBesar(p)} varian="besar" />
           ))}
         </div>
       </Section>

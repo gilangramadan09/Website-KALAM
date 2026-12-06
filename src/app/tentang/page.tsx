@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Card from "@/components/Card";
+import KartuProgram from "@/components/KartuProgram";
 import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
+import { detailProgramBesar, slugProgram } from "@/data/program-detail";
 import { kedudukan, kegiatanRutinan, programBesar, sejarah, tujuan } from "@/data/tentang";
 
 export const metadata: Metadata = {
@@ -64,11 +67,7 @@ export default function Tentang() {
       <Section judul="Program Kerja Besar" nada="krem">
         <div className="grid gap-4 sm:grid-cols-2">
           {programBesar.map((p) => (
-            <Card key={p.singkatan}>
-              <p className="text-sm font-bold uppercase tracking-widest text-gold-600">{p.singkatan}</p>
-              <h3 className="mt-1 font-sans text-xl font-bold text-primary-900">{p.nama}</h3>
-              <p className="mt-2 text-base leading-7 text-slate-600">{p.deskripsi}</p>
-            </Card>
+            <KartuProgram key={p.singkatan} detail={detailProgramBesar(p)} varian="besar-ringkas" />
           ))}
         </div>
       </Section>
@@ -76,11 +75,13 @@ export default function Tentang() {
       <Section judul="Kegiatan Rutinan">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {kegiatanRutinan.map((k) => (
-            <li
-              key={k}
-              className="rounded-2xl border border-primary-100 bg-primary-50 px-4 py-4 text-center text-base font-bold text-primary-900 shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
-            >
-              {k}
+            <li key={k}>
+              <Link
+                href={`/program/${slugProgram(k)}`}
+                className="block rounded-2xl border border-primary-100 bg-primary-50 px-4 py-4 text-center text-base font-bold text-primary-900 shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
+              >
+                {k}
+              </Link>
             </li>
           ))}
         </ul>

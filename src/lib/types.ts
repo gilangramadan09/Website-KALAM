@@ -87,6 +87,24 @@ export interface DetailJabatan {
   dasar: string; // sumber, contoh: "Mekanisme Kerja Organisasi BAB II; AD Pasal 14"
 }
 
+// Detail satu program kerja untuk halaman detail /program/[slug].
+// Field tujuan/waktu/rangkaian/penanggungJawab/tautan masih kosong (belum
+// ada datanya) — halaman detail hanya menampilkan seksi yang datanya tersedia.
+export interface DetailProgram {
+  id: string; // slug, contoh: "ppi" atau "dirasah-islamiyyah"
+  jenis: "besar" | "rutinan"; // Program Kerja Besar atau rutinan
+  judul: string; // contoh: "PPI" atau "Dirasah Islamiyyah"
+  namaLengkap?: string; // contoh: "Pameran Pendidikan Islam"
+  deskripsi: string;
+  foto?: string; // path foto di /public
+  fotoPosisi?: string;
+  tujuan?: string;
+  waktu?: string; // waktu pelaksanaan
+  rangkaian?: string[]; // rangkaian kegiatan
+  penanggungJawab?: string; // departemen / penanggung jawab
+  tautan?: { label: string; url: string }[]; // tautan terkait (mis. formulir, IG)
+}
+
 export interface NodeJabatan {
   jabatan: string;
   nama?: string;
