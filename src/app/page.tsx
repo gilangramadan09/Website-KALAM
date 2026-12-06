@@ -5,14 +5,15 @@ import IslamicPattern from "@/components/IslamicPattern";
 import OpiniCard from "@/components/OpiniCard";
 import Section from "@/components/Section";
 import VideoKalam from "@/components/VideoKalam";
-import { daftarOpini, pembukaOpini } from "@/data/opini";
+import { pembukaOpini } from "@/data/opini";
+import { semuaOpini } from "@/lib/opini";
 import { site } from "@/data/site";
 import { kegiatanUtama, videoBeranda } from "@/data/beranda";
 import { programBesar } from "@/data/tentang";
 import { visiMisiTahunIni } from "@/data/visi-misi";
 
 export default function Beranda() {
-  const opiniTerbaru = daftarOpini.slice(0, 3);
+  const opiniTerbaru = semuaOpini().slice(0, 3);
 
   return (
     <>

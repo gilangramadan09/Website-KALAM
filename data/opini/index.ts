@@ -72,5 +72,6 @@ export const daftarOpini: OpiniMeta[] = [
       "Indonesia sudah rusak dan tidak cukup diperbaiki sebagian saja — akar kerusakannya ada pada pemikiran manusia dan landasan pemikiran negara. Sebuah penelusuran akar, dari korupsi hingga pertarungan ideologi.",
     kategori: "Politik",
     berkas: "memperbaiki-negara-demi-keadilan.md",
+    sampul: "/opini-sampul-memperbaiki-negara.svg",
   },
 ];

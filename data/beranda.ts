@@ -65,13 +65,13 @@ export const kegiatanUtama: Kegiatan[] = [
 export const videoBeranda: { label: string; videoUrl: string; poster: string; instagramUrl: string }[] = [
   {
     label: "Rekap Program Kerja",
-    videoUrl: "https://drive.google.com/uc?id=1b5zHrR7zDAEvOIM1upb3DwjjMLp3MMaH&export=download",
+    videoUrl: "https://drive.usercontent.google.com/download?id=1b5zHrR7zDAEvOIM1upb3DwjjMLp3MMaH&export=download",
     poster: "/poster-rekap.svg",
     instagramUrl: "https://www.instagram.com/reel/DPIwl8ska9O/",
   },
   {
     label: "Rekap Profil LDK KALAM",
-    videoUrl: "https://drive.google.com/uc?id=1Nf6yx-ZAjr4hFHF4P2WegTaOfVkzO1OG&export=download",
+    videoUrl: "https://drive.usercontent.google.com/download?id=1Nf6yx-ZAjr4hFHF4P2WegTaOfVkzO1OG&export=download",
     poster: "/poster-profil.svg",
     instagramUrl: "https://www.instagram.com/reel/DPIvp9gkYxG/",
   },

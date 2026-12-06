@@ -16,6 +16,7 @@ export interface OpiniMeta {
   ringkasan: string; // 1-2 kalimat
   kategori: KategoriOpini;
   berkas: string; // nama file Markdown di data/opini/
+  sampul?: string; // gambar sampul kartu (opsional; tanpa sampul memakai blok pola)
 }
 
 export type StatusBuku = "Tersedia" | "Dipinjam";
