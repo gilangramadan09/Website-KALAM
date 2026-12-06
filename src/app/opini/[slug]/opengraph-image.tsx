@@ -120,9 +120,6 @@ export default async function GambarOpini({
             <div style={{ fontSize: 24, color: "#e6f0f2" }}>
               {`Oleh ${penulis}${tanggal ? ` · ${tanggal}` : ""}`}
             </div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: "#d4a93a" }}>
-              website-kalam.vercel.app
-            </div>
           </div>
         </div>
       ),
@@ -199,9 +196,6 @@ export default async function GambarOpini({
         >
           <div style={{ fontSize: 26, color: "#cfe3e6" }}>
             {`Oleh ${penulis}${tanggal ? ` · ${tanggal}` : ""}`}
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 700, color: "#d4a93a" }}>
-            website-kalam.vercel.app
           </div>
         </div>
       </div>

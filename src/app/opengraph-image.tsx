@@ -63,9 +63,6 @@ export default function GambarSitus() {
           }}
         >
           <div style={{ fontSize: 26, color: "#cfe3e6" }}>Opini · Program · Inventaris Buku</div>
-          <div style={{ fontSize: 26, fontWeight: 700, color: "#d4a93a" }}>
-            website-kalam.vercel.app
-          </div>
         </div>
       </div>
     ),
