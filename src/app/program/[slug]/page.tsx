@@ -139,7 +139,7 @@ export default async function DetailProgramPage({ params }: Props) {
                   className="inline-flex items-center gap-2 font-semibold text-primary-700 hover:text-primary-900 hover:underline"
                 >
                   {t.label}
-                  <span aria-hidden="true">&nearr;</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </li>
             ))}
