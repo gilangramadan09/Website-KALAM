@@ -23,44 +23,50 @@ export const sekilasProfil = {
 export const kegiatanUtama: Kegiatan[] = [
   {
     nama: "Dirasah Islamiyyah",
-    deskripsi: "Kajian Islam terjadwal untuk memperdalam tsaqofah Islam.",
+    deskripsi:
+      "Kajian Islam terjadwal untuk memperdalam tsaqofah Islam yang diisi oleh para akademisi dan intelektual Muslim.",
     foto: "/foto-program/dirasah-islamiyyah.svg",
     fotoPosisi: "center 35%",
   },
   {
     nama: "NGOPI KALAM",
-    deskripsi: "Forum diskusi santai seputar isu keislaman dan kekinian.",
+    deskripsi:
+      "Forum diskusi santai seputar isu-isu politik, pendidikan, ekonomi, sosial dalam sudut pandang Islam.",
     foto: "/foto-program/ngopi-kalam.svg",
   },
   {
     nama: "KEKALAM",
-    deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    deskripsi: "Kelas kajian Islam yang bertujuan menambah tsaqofah anggota melalui diskusi rutin.",
     foto: "/foto-program/kekalam.svg",
   },
   {
     nama: "DINAMIKA",
-    deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    deskripsi:
+      "Forum diskusi intelektual mahasiswa yang membahas tentang masalah-masalah kekinian dalam sudut pandang Islam.",
     foto: "/foto-program/dinamika.svg",
   },
   {
     nama: "Re-Divan",
-    deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    deskripsi:
+      "React With Divan bertujuan untuk mengopinikan Islam kepada mahasiswa dalam bentuk digital maupun diskusi langsung.",
     foto: "/foto-program/re-divan.svg",
   },
   {
     nama: "KARIMAH",
-    deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    deskripsi:
+      "Kajian rutin muslimah dilaksanakan setiap Jumat siang yang bertujuan untuk meningkatkan wawasan Nisa di LDK KALAM UPI.",
     foto: "/foto-program/karimah.svg",
   },
   {
     nama: "Dirasah Jama'i",
-    deskripsi: "Salah satu agenda rutinan KALAM. Deskripsi lengkap menyusul.",
+    deskripsi:
+      "Forum untuk mendiskusikan seputar Islam secara luas, problematika yang sedang dihadapi ummat, dan solusinya berbasis Islam.",
     foto: "/foto-program/dirasah-jamai.svg",
   },
 ];
 
 // Video pilihan untuk Beranda (bagian "Tentang Kami"). File video di-host di
-// Google Drive KALAM (dibagikan publik) supaya tampil bersih tanpa
+// Vercel Blob store "kalam-videos" supaya tampil bersih tanpa
 // embel-embel kartu Instagram; poster berupa SVG berisi gambar sampul.
 export const videoBeranda: { label: string; videoUrl: string; poster: string; instagramUrl: string }[] = [
   {
