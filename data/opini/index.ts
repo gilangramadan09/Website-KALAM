@@ -74,4 +74,15 @@ export const daftarOpini: OpiniMeta[] = [
     berkas: "memperbaiki-negara-demi-keadilan.md",
     sampul: "/opini-sampul-memperbaiki-negara.svg",
   },
+  {
+    slug: "mengapa-suatu-peradaban-bisa-bangkit",
+    judul: "Mengapa Suatu Peradaban Bisa Bangkit dan yang Lainnya Perlahan Hancur?",
+    penulis: "Prof. Dr. Eka Cahya Prima, M.T",
+    tanggal: "2026-12-06",
+    ringkasan:
+      "Hakikat kebangkitan manusia bergantung pada pemikirannya mengenai hidup, alam semesta, dan eksistensi manusia. Sebuah perbandingan tiga pandangan hidup — Kapitalisme-Sekularisme, Komunisme-Sosialisme, dan Islam-Tauhid — tentang mana yang mampu membawa kebangkitan yang nyata.",
+    kategori: "Keislaman",
+    sampul: "/opini-sampul-mengapa-peradaban.svg",
+    berkas: "mengapa-suatu-peradaban-bisa-bangkit.md",
+  },
 ];

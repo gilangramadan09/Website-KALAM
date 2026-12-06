@@ -49,9 +49,10 @@ export default async function BacaOpini({ params }: Props) {
         <span className="mt-5 block h-1 w-14 rounded bg-gold-400" aria-hidden="true" />
       </header>
 
+      {/* Sampul artikel bila ada; kalau belum ada, ilustrasi generik. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/placeholder/opini.svg"
+        src={opini.sampul ?? "/placeholder/opini.svg"}
         alt=""
         width={400}
         height={300}
