@@ -70,6 +70,23 @@ export interface Pengumuman {
   tanggal: string; // format YYYY-MM-DD
 }
 
+// Detail panjang satu jabatan/departemen untuk jendela modal di bagan struktur.
+// Isi mengikuti AD/ART dan Mekanisme Kerja Organisasi (lihat data/struktur-detail.ts).
+export interface DetailJabatan {
+  id: string;
+  jabatan: string; // contoh: "Ketua Umum" atau "DKK"
+  namaLengkap?: string; // untuk departemen, contoh: "Departemen Kajian dan Karya"
+  pemegang: string | null; // null = belum diisi
+  periode?: string;
+  kelompok: string; // contoh: "Pengurus Inti" / "Divisi Ar-Rijal" / "Divisi An-Nisa"
+  fungsi: string; // 1 paragraf
+  tugas: string[]; // daftar bernomor
+  wewenang?: string[]; // hanya Ketua Umum (AD Pasal 14)
+  konteks?: string[]; // catatan tambahan dengan rujukan pasal
+  bertanggungJawabKepada: string;
+  dasar: string; // sumber, contoh: "Mekanisme Kerja Organisasi BAB II; AD Pasal 14"
+}
+
 export interface NodeJabatan {
   jabatan: string;
   nama?: string;
