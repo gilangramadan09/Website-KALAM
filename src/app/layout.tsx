@@ -13,6 +13,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://website-kalam.vercel.app"),
   title: {
     default: `${site.nama} | ${site.kepanjangan}`,
     template: `%s | ${site.nama}`,
@@ -25,6 +26,13 @@ export const metadata: Metadata = {
     siteName: site.nama,
     locale: "id_ID",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.nama }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.nama,
+    description: site.profilSatuKalimat,
+    images: ["/opengraph-image"],
   },
 };
 

@@ -18,7 +18,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const opini = cariOpini(slug);
   if (!opini) return { title: "Opini tidak ditemukan" };
-  return { title: opini.judul, description: opini.ringkasan };
+  const gambar = `/opini/${slug}/opengraph-image`;
+  return {
+    title: opini.judul,
+    description: opini.ringkasan,
+    openGraph: {
+      title: opini.judul,
+      description: opini.ringkasan,
+      type: "article",
+      url: `/opini/${slug}`,
+      images: [{ url: gambar, width: 1200, height: 630, alt: opini.judul }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: opini.judul,
+      description: opini.ringkasan,
+      images: [gambar],
+    },
+  };
 }
 
 export default async function BacaOpini({ params }: Props) {
