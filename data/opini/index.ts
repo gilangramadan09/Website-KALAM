@@ -63,4 +63,14 @@ export const daftarOpini: OpiniMeta[] = [
     kategori: "Politik",
     berkas: "artikel-contoh-3.md",
   },
+  {
+    slug: "memperbaiki-negara-demi-keadilan",
+    judul: "Memperbaiki Negara Demi Keadilan Haruslah Menggunakan Akal, Radikal (Mengakar), dan Totalitas",
+    penulis: "Haazim Zubair",
+    tanggal: "2026-12-06",
+    ringkasan:
+      "Indonesia sudah rusak dan tidak cukup diperbaiki sebagian saja — akar kerusakannya ada pada pemikiran manusia dan landasan pemikiran negara. Sebuah penelusuran akar, dari korupsi hingga pertarungan ideologi.",
+    kategori: "Politik",
+    berkas: "memperbaiki-negara-demi-keadilan.md",
+  },
 ];
