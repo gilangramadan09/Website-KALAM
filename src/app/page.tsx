@@ -24,6 +24,7 @@ export default function Beranda() {
         slides={[
           { src: "/foto-bersama-kalam.svg", alt: "Foto bersama anggota LDK KALAM UPI — PPI 2026" },
           { src: "/foto-bersama-kalam-2.svg", alt: "Foto bersama anggota LDK KALAM UPI — NGOPI KALAM" },
+          { src: "/foto-bersama-kalam-3.svg", alt: "Foto bersama anggota LDK KALAM UPI — SERUNI" },
         ]}
       >
         <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">

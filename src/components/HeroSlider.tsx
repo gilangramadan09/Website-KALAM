@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Slide = { src: string; alt: string };
 
@@ -13,6 +13,8 @@ export default function HeroSlider({
 }) {
   const [aktif, setAktif] = useState(0);
   const [jeda, setJeda] = useState(false);
+  // Posisi awal sentuhan, untuk mendeteksi geseran (swipe) di HP.
+  const sentuh = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (slides.length < 2 || jeda) return;
@@ -23,11 +25,36 @@ export default function HeroSlider({
   const pindah = (arah: 1 | -1) =>
     setAktif((i) => (i + arah + slides.length) % slides.length);
 
+  // Geser kiri = slide berikutnya, geser kanan = slide sebelumnya.
+  // Ambang 50px dan harus lebih dominan horizontal daripada vertikal,
+  // supaya scroll halaman ke atas/bawah tidak ikut menggeser slide.
+  const mulaiSentuh = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    sentuh.current = { x: t.clientX, y: t.clientY };
+  };
+  const akhirSentuh = (e: React.TouchEvent) => {
+    const awal = sentuh.current;
+    sentuh.current = null;
+    if (!awal) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - awal.x;
+    const dy = t.clientY - awal.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      setJeda(true);
+      pindah(dx < 0 ? 1 : -1);
+      // Lanjutkan putar otomatis beberapa detik setelah digeser.
+      window.setTimeout(() => setJeda(false), 8000);
+    }
+  };
+
   return (
     <section
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
+      style={{ touchAction: "pan-y" }}
       onMouseEnter={() => setJeda(true)}
       onMouseLeave={() => setJeda(false)}
+      onTouchStart={mulaiSentuh}
+      onTouchEnd={akhirSentuh}
     >
       {slides.map((s, i) => (
         <div
@@ -72,7 +99,7 @@ export default function HeroSlider({
       >
         &#8250;
       </button>
-      <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+      <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-3">
         {slides.map((s, i) => (
           <button
             key={s.src}
@@ -80,8 +107,8 @@ export default function HeroSlider({
             onClick={() => setAktif(i)}
             aria-label={`Ke slide ${i + 1}`}
             aria-current={i === aktif}
-            className={`h-2.5 rounded-full transition-all ${
-              i === aktif ? "w-8 bg-gold-400" : "w-2.5 bg-white/60 hover:bg-white"
+            className={`h-3 rounded-full transition-all ${
+              i === aktif ? "w-10 bg-gold-400" : "w-3 bg-white/60 hover:bg-white"
             }`}
           />
         ))}
