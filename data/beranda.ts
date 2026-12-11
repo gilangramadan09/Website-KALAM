@@ -71,6 +71,12 @@ export const kegiatanUtama: Kegiatan[] = [
       "Forum untuk mendiskusikan seputar Islam secara luas, problematika yang sedang dihadapi ummat, dan solusinya berbasis Islam.",
     foto: "/foto-program/dirasah-jamai.svg",
   },
+  {
+    nama: "FORSIVA",
+    deskripsi:
+      "Forum Silah Ukhuwah Divisi Annisa yang bertujuan untuk meningkatkan silaturahim antara pengurus dan anggota di divisi Annisa",
+    foto: "/foto-program/forsiva.svg",
+  },
 ];
 
 // Video pilihan untuk Beranda (bagian "Tentang Kami"). File video di-host di

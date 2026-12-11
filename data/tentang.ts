@@ -80,4 +80,5 @@ export const kegiatanRutinan: string[] = [
   "Re-Divan",
   "KARIMAH",
   "Dirasah Jama'i",
+  "FORSIVA",
 ];
