@@ -58,6 +58,7 @@ export const kegiatanUtama: Kegiatan[] = [
     deskripsi:
       "React With Divan bertujuan untuk mengopinikan Islam kepada mahasiswa dalam bentuk digital maupun diskusi langsung.",
     foto: "/foto-program/re-divan.svg",
+    fotoPosisi: "center 40%",
   },
   {
     nama: "KARIMAH",
