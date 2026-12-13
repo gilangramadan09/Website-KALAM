@@ -15,7 +15,9 @@ export default function KartuProgram({
   varian: "rutinan" | "besar" | "besar-ringkas";
 }) {
   const foto = varian !== "besar-ringkas";
-  const tinggiFoto = varian === "rutinan" ? "h-44" : "h-48";
+  // Gambar kartu memakai rasio 16:9 (aspect-video) agar cover tampil
+  // utuh — judul dan keterangan di bawah cover tidak terpotong.
+  // Sebelumnya tinggi tetap h-44/h-48 membuat cover ter-crop atas-bawah.
   // Kartu menampilkan COVER program sebagai gambar utama (foto asli
   // kegiatan tetap ada di halaman detail, Halaman 2 "Foto Kegiatan").
   const gambarKartu = detail.cover ?? detail.foto;
@@ -35,7 +37,7 @@ export default function KartuProgram({
     >
       {foto &&
         (gambarKartu ? (
-          <span className={`relative block ${tinggiFoto} overflow-hidden`}>
+          <span className="relative block aspect-video overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={gambarKartu}
@@ -45,7 +47,7 @@ export default function KartuProgram({
             />
           </span>
         ) : (
-          <span className={`relative block ${tinggiFoto} overflow-hidden bg-primary-800`}>
+          <span className="relative block aspect-video overflow-hidden bg-primary-800">
             <IslamicPattern
               id={`pola-kartu-program-${detail.id}`}
               className="text-white/10"
