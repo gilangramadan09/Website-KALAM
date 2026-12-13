@@ -27,6 +27,7 @@ export function detailProgramBesar(p: ProgramBesar): DetailProgram {
     deskripsi: p.deskripsi,
     foto: p.foto,
     fotoPosisi: p.fotoPosisi,
+    cover: p.cover,
     // tujuan, waktu, rangkaian, penanggungJawab, tautan: belum ada datanya
   };
 }
@@ -39,6 +40,7 @@ export function detailRutinan(k: Kegiatan): DetailProgram {
     deskripsi: k.deskripsi,
     foto: k.foto,
     fotoPosisi: k.fotoPosisi,
+    cover: k.cover,
     // tujuan, waktu, rangkaian, penanggungJawab, tautan: belum ada datanya
   };
 }

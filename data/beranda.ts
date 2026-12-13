@@ -35,23 +35,27 @@ export const kegiatanUtama: Kegiatan[] = [
       "Kajian Islam terjadwal untuk memperdalam tsaqofah Islam yang diisi oleh para akademisi dan intelektual Muslim.",
     foto: "/foto-program/dirasah-islamiyyah.svg",
     fotoPosisi: "center 35%",
+    cover: "/foto-program/cover-dirasah-islamiyyah.svg",
   },
   {
     nama: "NGOPI KALAM",
     deskripsi:
       "Forum diskusi santai seputar isu-isu politik, pendidikan, ekonomi, sosial dalam sudut pandang Islam.",
     foto: "/foto-program/ngopi-kalam.svg",
+    cover: "/foto-program/cover-ngopi-kalam.svg",
   },
   {
     nama: "KEKALAM",
     deskripsi: "Kelas kajian Islam yang bertujuan menambah tsaqofah anggota melalui diskusi rutin.",
     foto: "/foto-program/kekalam.svg",
+    cover: "/foto-program/cover-kekalam.svg",
   },
   {
     nama: "DINAMIKA",
     deskripsi:
       "Forum diskusi intelektual mahasiswa yang membahas tentang masalah-masalah kekinian dalam sudut pandang Islam.",
     foto: "/foto-program/dinamika.svg",
+    cover: "/foto-program/cover-dinamika.svg",
   },
   {
     nama: "Re-Divan",
@@ -59,24 +63,28 @@ export const kegiatanUtama: Kegiatan[] = [
       "React With Divan bertujuan untuk mengopinikan Islam kepada mahasiswa dalam bentuk digital maupun diskusi langsung.",
     foto: "/foto-program/re-divan.svg",
     fotoPosisi: "center 40%",
+    cover: "/foto-program/cover-re-divan.svg",
   },
   {
     nama: "KARIMAH",
     deskripsi:
       "Kajian rutin muslimah dilaksanakan setiap Jumat siang yang bertujuan untuk meningkatkan wawasan Nisa di LDK KALAM UPI.",
     foto: "/foto-program/karimah.svg",
+    cover: "/foto-program/cover-karimah.svg",
   },
   {
     nama: "Dirasah Jama'i",
     deskripsi:
       "Forum untuk mendiskusikan seputar Islam secara luas, problematika yang sedang dihadapi ummat, dan solusinya berbasis Islam.",
     foto: "/foto-program/dirasah-jamai.svg",
+    cover: "/foto-program/cover-dirasah-jama-i.svg",
   },
   {
     nama: "FORSIVA",
     deskripsi:
       "Forum Silah Ukhuwah Divisi Annisa yang bertujuan untuk meningkatkan silaturahim antara pengurus dan anggota di divisi Annisa",
     foto: "/foto-program/forsiva.svg",
+    cover: "/foto-program/cover-forsiva.svg",
   },
 ];
 

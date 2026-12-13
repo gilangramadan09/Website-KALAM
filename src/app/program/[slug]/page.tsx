@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Badge from "@/components/Badge";
-import IslamicPattern from "@/components/IslamicPattern";
 import KartuProgram from "@/components/KartuProgram";
+import ProgramHero from "@/components/ProgramHero";
 import { cariDetailProgram, semuaDetailProgram } from "@/data/program-detail";
 
 // Halaman detail satu program kerja (Program Kerja Besar atau rutinan).
@@ -52,22 +52,8 @@ export default async function DetailProgramPage({ params }: Props) {
         <span aria-hidden="true">&larr;</span> Beranda
       </Link>
 
-      {/* Foto hero */}
-      {detail.foto ? (
-        <div className="relative mt-6 h-64 overflow-hidden rounded-3xl shadow-[0_8px_32px_rgba(25,67,80,0.12)] sm:h-80 md:h-96">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={detail.foto}
-            alt={`Foto ${detail.namaLengkap ?? detail.judul}`}
-            style={{ objectPosition: detail.fotoPosisi ?? "center" }}
-            className="h-full w-full object-cover"
-          />
-        </div>
-      ) : (
-        <div className="relative mt-6 h-56 overflow-hidden rounded-3xl bg-primary-800">
-          <IslamicPattern id={`pola-detail-program-${detail.id}`} className="text-white/10" />
-        </div>
-      )}
+      {/* Hero: Halaman 1 "Cover", Halaman 2 "Foto Kegiatan" (foto asli tetap ada) */}
+      <ProgramHero detail={detail} />
 
       <header className="mt-8">
         {/* Badge jenis — warna sama untuk Program Kerja Besar dan Rutinan */}

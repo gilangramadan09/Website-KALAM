@@ -16,6 +16,12 @@ export default function KartuProgram({
 }) {
   const foto = varian !== "besar-ringkas";
   const tinggiFoto = varian === "rutinan" ? "h-44" : "h-48";
+  // Kartu menampilkan COVER program sebagai gambar utama (foto asli
+  // kegiatan tetap ada di halaman detail, Halaman 2 "Foto Kegiatan").
+  const gambarKartu = detail.cover ?? detail.foto;
+  const altKartu = detail.cover
+    ? `Cover ${detail.namaLengkap ?? detail.judul}`
+    : `Foto ${detail.namaLengkap ?? detail.judul}`;
 
   return (
     <Link
@@ -28,13 +34,13 @@ export default function KartuProgram({
       }
     >
       {foto &&
-        (detail.foto ? (
+        (gambarKartu ? (
           <span className={`relative block ${tinggiFoto} overflow-hidden`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={detail.foto}
-              alt={`Foto ${detail.namaLengkap ?? detail.judul}`}
-              style={{ objectPosition: detail.fotoPosisi ?? "center" }}
+              src={gambarKartu}
+              alt={altKartu}
+              style={{ objectPosition: detail.cover ? "center" : (detail.fotoPosisi ?? "center") }}
               className="h-full w-full object-cover"
             />
           </span>

@@ -35,6 +35,7 @@ export interface Kegiatan {
   deskripsi: string;
   foto?: string; // path foto di /public, contoh: "/foto-program/ngopi-kalam.svg"
   fotoPosisi?: string; // posisi crop foto, contoh: "center 35%"
+  cover?: string; // path cover (kartu judul) di /public, contoh: "/foto-program/cover-ngopi-kalam.svg"
 }
 
 export interface ProgramBesar {
@@ -43,6 +44,7 @@ export interface ProgramBesar {
   deskripsi: string;
   foto?: string; // path foto di /public
   fotoPosisi?: string;
+  cover?: string; // path cover (kartu judul) di /public
 }
 
 export interface MenuNav {
@@ -98,6 +100,7 @@ export interface DetailProgram {
   deskripsi: string;
   foto?: string; // path foto di /public
   fotoPosisi?: string;
+  cover?: string; // path cover (kartu judul) di /public
   tujuan?: string;
   waktu?: string; // waktu pelaksanaan
   rangkaian?: string[]; // rangkaian kegiatan
