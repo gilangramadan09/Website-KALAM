@@ -19,6 +19,19 @@ export const metadata: Metadata = {
     template: `%s | ${site.nama}`,
   },
   description: site.profilSatuKalimat,
+  keywords: [
+    "LDK KALAM UPI",
+    "KALAM UPI",
+    "Lembaga Dakwah Kampus UPI",
+    "Kajian Islam Mahasiswa UPI",
+    "UKM Islam UPI",
+    "dakwah kampus Bandung",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: site.nama,
@@ -46,6 +59,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" className={montserrat.variable}>
       <body className="flex min-h-screen flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "LDK KALAM UPI",
+              alternateName: "Lembaga Dakwah Kampus Kajian Islam Mahasiswa UPI",
+              url: "https://website-kalam.vercel.app",
+              logo: "https://website-kalam.vercel.app/logo-kalam.svg",
+              description: site.profilSatuKalimat,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress:
+                  "Universitas Pendidikan Indonesia, Kampus Bumi Siliwangi, Jl. Dr. Setiabudi No. 229",
+                addressLocality: "Bandung",
+                addressRegion: "Jawa Barat",
+                postalCode: "40154",
+                addressCountry: "ID",
+              },
+              sameAs: [
+                "https://www.instagram.com/kalamupi/",
+                "https://www.youtube.com/@KalamUpiInfo",
+                "https://www.tiktok.com/@kalamupi",
+              ],
+            }),
+          }}
+        />
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded-lg focus:bg-gold-400 focus:px-4 focus:py-2 focus:text-primary-950"
