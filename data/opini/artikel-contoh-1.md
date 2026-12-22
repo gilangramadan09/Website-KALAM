@@ -1,18 +1,9 @@
-Ini adalah **artikel contoh**. Ganti seluruh isi file ini dengan tulisan asli anggota KALAM.
+Di kampus, kita sering merasa sudah cukup berislam karena masih shalat, masih puasa, masih datang kajian sesekali. Padahal pertanyaan yang lebih jujur adalah: apakah Islam sudah menjadi cara kita memandang hidup, atau baru menjadi kegiatan tambahan di sela jadwal kuliah?
 
-## Cara menulis di file ini
+Banyak mahasiswa rajin ibadah, tetapi ketika berhadapan dengan urusan uang, pergaulan, organisasi, dan masa depan, standar yang dipakai berubah. Yang penting untung, yang penting diterima teman, yang penting aman. Di titik itu, Islam berhenti di masjid dan tidak ikut masuk ke ruang keputusan.
 
-Artikel ditulis dengan format Markdown. Beberapa hal yang bisa dipakai:
+Padahal Islam datang bukan hanya untuk mengatur hubungan manusia dengan Allah, tetapi juga hubungan manusia dengan dirinya dan dengan sesamanya. Aqidah yang benar seharusnya melahirkan cara berpikir yang benar, lalu cara berpikir itu melahirkan sikap.
 
-- Subjudul dengan `##` di awal baris.
-- Teks **tebal** dengan dua tanda bintang, dan teks *miring* dengan satu tanda bintang.
-- Daftar dengan tanda `-` di awal baris.
-- Kutipan dengan tanda `>` di awal baris.
+Kita tidak sedang kekurangan kegiatan keislaman. Yang sering kurang adalah keberanian menjadikan Islam sebagai timbangan. Sebelum mengambil keputusan, tanyakan dulu: ini halal atau haram, ini mendekatkan atau menjauhkan dari Allah, ini bermanfaat atau hanya terlihat keren?
 
-> Contoh kutipan. Ganti atau hapus sesuai kebutuhan.
-
-## Langkah mengganti artikel
-
-1. Edit isi file ini, atau buat file `.md` baru di folder `data/opini/`.
-2. Perbarui judul, penulis, tanggal, dan ringkasan di `data/opini/index.ts`.
-3. Simpan, lalu push ke GitHub. Vercel akan memperbarui situs secara otomatis.
+Kalau pertanyaan itu mulai hidup, perubahan tidak perlu menunggu momen besar. Ia mulai dari hal kecil yang kita putuskan setiap hari.

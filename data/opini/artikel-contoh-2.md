@@ -1,13 +1,9 @@
-Ini adalah **artikel contoh kedua** (kategori Pendidikan). Ganti seluruh isi file ini dengan tulisan asli.
+Setiap semester, mahasiswa berlomba mengejar IPK. Tidak ada yang salah dengan nilai bagus. Masalahnya muncul ketika nilai menjadi satu-satunya ukuran berhasil, sedangkan pemahaman dan akhlak dianggap urusan belakangan.
 
-## Subjudul contoh
+Kita hafal materi menjelang ujian, lalu lupa seminggu setelahnya. Kita pandai membuat makalah, tetapi gagap ketika diminta menjelaskan dengan bahasa sendiri. Pendidikan seperti ini menghasilkan lulusan yang terampil menjawab soal, tetapi belum tentu siap menjawab persoalan hidup.
 
-Paragraf contoh. Tulis gagasan dan argumen di sini. Pisahkan paragraf dengan satu baris kosong.
+Dalam Islam, ilmu tidak berhenti pada tahu. Ilmu harus mengubah cara berpikir dan cara bersikap. Orang yang belajar tentang kejujuran seharusnya makin jujur. Orang yang belajar tentang amanah seharusnya makin bisa dipercaya.
 
-Paragraf kedua contoh. Anda juga bisa menaruh [tautan ke sumber rujukan](https://example.com) bila diperlukan.
+Karena itu, belajar perlu dikembalikan pada tujuannya: membentuk manusia yang paham, berakhlak, dan bermanfaat. Nilai penting, tetapi nilai bukan tujuan akhir. Yang lebih penting adalah apa yang tinggal dalam diri kita setelah ujian selesai.
 
-## Subjudul contoh lainnya
-
-- Poin pertama contoh.
-- Poin kedua contoh.
-- Poin ketiga contoh.
+Mungkin pertanyaannya bukan lagi berapa IPK kita, melainkan ilmu apa yang benar-benar mengubah kita.
