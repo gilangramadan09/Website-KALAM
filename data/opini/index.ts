@@ -6,7 +6,7 @@ import type { KategoriInfo, OpiniMeta } from "@/lib/types";
 //   1. Buat file .md baru di folder data/opini/ (isi artikel, format Markdown).
 //   2. Tambahkan satu entri baru di daftarOpini di bawah.
 // Format tanggal: YYYY-MM-DD. Slug: huruf kecil, tanpa spasi (pakai tanda -).
-// Tiga artikel pertama adalah tulisan redaksi.
+// Hanya tampilkan opini yang sudah asli.
 // =====================================================================
 
 export const pembukaOpini =
@@ -33,36 +33,6 @@ export const kategoriOpini: KategoriInfo[] = [
 ];
 
 export const daftarOpini: OpiniMeta[] = [
-  {
-    slug: "islam-bukan-kegiatan-tambahan",
-    judul: "Islam Bukan Kegiatan Tambahan di Sela Kuliah",
-    penulis: "Redaksi KALAM",
-    tanggal: "2026-11-15",
-    ringkasan:
-      "Kita rajin ibadah, tetapi ketika mengambil keputusan soal uang, pergaulan, dan masa depan, timbangannya sering berubah. Islam seharusnya ikut masuk ke ruang keputusan, bukan berhenti di masjid.",
-    kategori: "Keislaman",
-    berkas: "artikel-contoh-1.md",
-  },
-  {
-    slug: "nilai-bagus-belum-tentu-paham",
-    judul: "Nilai Bagus Belum Tentu Paham",
-    penulis: "Redaksi KALAM",
-    tanggal: "2026-11-08",
-    ringkasan:
-      "IPK penting, tetapi pendidikan yang hanya mengejar nilai menghasilkan lulusan yang pandai menjawab soal dan gagap menjawab persoalan hidup. Ilmu seharusnya mengubah cara berpikir dan bersikap.",
-    kategori: "Pendidikan",
-    berkas: "artikel-contoh-2.md",
-  },
-  {
-    slug: "mengganti-orang-tidak-cukup",
-    judul: "Mengganti Orang Saja Tidak Cukup",
-    penulis: "Redaksi KALAM",
-    tanggal: "2026-11-01",
-    ringkasan:
-      "Kemarahan mahasiswa wajar, tetapi mengganti orang tanpa mengubah aturan hanya mengulang sejarah. Politik perlu dibaca sampai ke akar sistemnya.",
-    kategori: "Politik",
-    berkas: "artikel-contoh-3.md",
-  },
   {
     slug: "memperbaiki-negara-demi-keadilan",
     judul: "Memperbaiki Negara Demi Keadilan Haruslah Menggunakan Akal, Radikal (Mengakar), dan Totalitas",
