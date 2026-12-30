@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Badge from "@/components/Badge";
 import IslamicPattern from "@/components/IslamicPattern";
-import type { Buku } from "@/lib/types";
+import type { BukuTampil } from "@/lib/buku";
 
 // Urutan kategori mengikuti katalog perpustakaan KALAM.
 const URUTAN_KATEGORI = [
@@ -15,7 +15,7 @@ const URUTAN_KATEGORI = [
   "Tanpa Kategori",
 ];
 
-function SampulBuku({ buku }: { buku: Buku }) {
+function SampulBuku({ buku }: { buku: BukuTampil }) {
   const [gagal, setGagal] = useState(false);
 
   // Tanpa cover (atau cover gagal dimuat): cover desain — judul (dan penulis
@@ -51,13 +51,16 @@ function SampulBuku({ buku }: { buku: Buku }) {
   );
 }
 
-export default function KatalogBuku({ buku }: { buku: Buku[] }) {
+export default function KatalogBuku({ buku }: { buku: BukuTampil[] }) {
   const [cari, setCari] = useState("");
   const [kategori, setKategori] = useState("Semua");
 
   const daftarKategori = useMemo(() => {
     const ada = new Set(buku.map((b) => b.kategori));
-    return ["Semua", ...URUTAN_KATEGORI.filter((k) => ada.has(k))];
+    const dikenal = URUTAN_KATEGORI.filter((k) => ada.has(k));
+    // Kategori baru dari dashboard admin tetap muncul sebagai tombol.
+    const baru = [...ada].filter((k) => !URUTAN_KATEGORI.includes(k)).sort();
+    return ["Semua", ...dikenal, ...baru];
   }, [buku]);
 
   const hasil = useMemo(() => {
@@ -129,6 +132,21 @@ export default function KatalogBuku({ buku }: { buku: Buku[] }) {
                   </h3>
                   {b.penulis ? (
                     <p className="mt-1 text-base text-slate-600">{b.penulis}</p>
+                  ) : null}
+                  {b.penerbit || b.tahun ? (
+                    <p className="mt-1 text-sm text-slate-500">
+                      {[b.penerbit, b.tahun].filter(Boolean).join(" · ")}
+                    </p>
+                  ) : null}
+                  {b.deskripsi ? (
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">
+                      {b.deskripsi}
+                    </p>
+                  ) : null}
+                  {b.jumlahEksemplar !== undefined ? (
+                    <p className="mt-2 text-sm font-semibold text-slate-500">
+                      {b.jumlahEksemplar} eksemplar
+                    </p>
                   ) : null}
                 </div>
               </article>

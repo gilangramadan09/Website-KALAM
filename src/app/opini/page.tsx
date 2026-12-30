@@ -3,15 +3,19 @@ import KategoriFilter from "@/components/KategoriFilter";
 import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import { kategoriOpini, pembukaOpini } from "@/data/opini";
-import { semuaOpini } from "@/lib/opini";
+import { semuaOpiniPublik } from "@/lib/opini";
 
 export const metadata: Metadata = {
   title: "Opini",
   description: pembukaOpini,
 };
 
-export default function Opini() {
-  const daftar = semuaOpini();
+// Opini terbit dari dashboard admin muncul paling lambat 60 detik
+// sesudah diterbitkan, tanpa perlu deploy ulang.
+export const revalidate = 60;
+
+export default async function Opini() {
+  const daftar = await semuaOpiniPublik();
 
   return (
     <>

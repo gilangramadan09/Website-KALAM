@@ -4,7 +4,7 @@ import Card from "@/components/Card";
 import KatalogBuku from "@/components/KatalogBuku";
 import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
-import { katalogBuku } from "@/data/buku";
+import { semuaBukuPublik } from "@/lib/buku";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -19,7 +19,12 @@ const langkah = [
   { judul: "Ambil buku", isi: "Ambil buku sesuai kesepakatan dengan pengurus." },
 ];
 
-export default function Inventaris() {
+// Buku baru dari dashboard admin muncul paling lambat 60 detik
+// sesudah ditambahkan, tanpa perlu deploy ulang.
+export const revalidate = 60;
+
+export default async function Inventaris() {
+  const katalogBuku = await semuaBukuPublik();
   // Tombol hanya aktif jika link form sudah diganti dengan URL yang sebenarnya.
   const formSiap = site.formPeminjamanUrl.startsWith("http");
 

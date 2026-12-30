@@ -46,7 +46,7 @@ export default function Beranda() {
       </div>
 
       {/* Motto + Visi-Misi — gaya LSPI */}
-      <section className="bg-[#f9fafb] py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="mx-auto max-w-3xl text-center text-2xl font-bold leading-snug tracking-tight text-primary-900 md:text-[2rem] md:leading-[1.3]">
             {mottoBeranda.awal}
@@ -98,7 +98,7 @@ export default function Beranda() {
       </section>
 
       {/* Opini Terbaru — gaya LSPI */}
-      <section className="bg-[#f9fafb] pb-16 md:pb-24">
+      <section className="pb-16 md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
             <header className="max-w-2xl">
@@ -124,7 +124,7 @@ export default function Beranda() {
       </section>
 
       {/* Tentang Kami — dua video pilihan */}
-      <section className="bg-white pb-16 md:pb-24">
+      <section className="bg-[#faf8f2]/30 pb-16 md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
             <header className="max-w-2xl">

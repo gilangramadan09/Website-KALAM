@@ -9,7 +9,21 @@
   }
 
   body {
-    @apply bg-white font-sans text-slate-800 antialiased;
+    @apply font-sans text-slate-800 antialiased;
+    /* Latar hijau terasa seperti Beranda Aplikasi Keluarga KALAM:
+       hijau #8FD08A di atas memudar lewat #CDEBC2 ke cream #faf8f2,
+       hangat dan tidak mencolok. Kartu tetap putih supaya teks terbaca. */
+    background-color: #d9efc9;
+    background-image: linear-gradient(
+      180deg,
+      #8fd08a 0%,
+      #a9dd9c 18%,
+      #cdebc2 38%,
+      #eef6df 62%,
+      #faf8f2 82%,
+      #d9efc9 100%
+    );
+    background-attachment: fixed;
   }
 
   h1,

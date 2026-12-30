@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Badge from "@/components/Badge";
 import { formatTanggal } from "@/lib/format";
-import { bacaIsiOpini, cariOpini, semuaOpini } from "@/lib/opini";
+import { cariOpiniPublik, semuaOpini } from "@/lib/opini";
 
-// Hanya slug yang terdaftar di data/opini/index.ts yang tersedia.
-export const dynamicParams = false;
+// Slug file lama dibuat saat build; slug baru dari dashboard admin
+// dibuat saat pertama dibuka, lalu diperbarui berkala (ISR).
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return semuaOpini().map((o) => ({ slug: o.slug }));
@@ -16,8 +17,9 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const opini = cariOpini(slug);
-  if (!opini) return { title: "Opini tidak ditemukan" };
+  const hasil = await cariOpiniPublik(slug);
+  if (!hasil) return { title: "Opini tidak ditemukan" };
+  const opini = hasil.meta;
   const gambar = `/opini/${slug}/opengraph-image`;
   return {
     title: opini.judul,
@@ -40,10 +42,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BacaOpini({ params }: Props) {
   const { slug } = await params;
-  const opini = cariOpini(slug);
-  if (!opini) notFound();
-
-  const isiHtml = bacaIsiOpini(opini.berkas);
+  const hasil = await cariOpiniPublik(slug);
+  if (!hasil) notFound();
+  const opini = hasil.meta;
+  const isiHtml = hasil.isiHtml;
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-16">
@@ -76,7 +78,7 @@ export default async function BacaOpini({ params }: Props) {
         className="mt-8 h-auto w-full rounded-3xl shadow-[0_8px_32px_rgba(25,67,80,0.12)]"
       />
 
-      {/* Isi berasal dari file Markdown milik pengurus (bukan input pengunjung). */}
+      {/* Isi berasal dari file Markdown lama atau dashboard admin (bukan input pengunjung). */}
       <div className="artikel mt-8" dangerouslySetInnerHTML={{ __html: isiHtml }} />
 
       <div className="mt-12 border-t border-primary-100 pt-6">

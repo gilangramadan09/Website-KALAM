@@ -53,3 +53,37 @@ Konten bertanda `[CONTOH]` hanyalah placeholder dan perlu diganti.
 3. Klik **Deploy**. Tidak perlu konfigurasi tambahan atau environment variable.
 
 Setiap `git push` berikutnya akan memperbarui situs secara otomatis.
+
+## Database admin dan dashboard opini
+
+Opini dan katalog buku baru dikelola admin dari halaman `/admin`
+(panduan, daftar opini, daftar buku, formulir tambah/ubah dengan
+unggah sampul), tanpa mengubah GitHub. Dua opini lama dari
+`data/opini/` dan katalog lama 260 buku dari `data/buku.ts` tetap
+tampil dan bergabung dengan data database di halaman publik
+`/opini` dan `/inventaris`.
+
+Menyiapkan databasenya (satu kali, proyek Supabase khusus website):
+
+1. Buat proyek di supabase.com (paket gratis cukup).
+2. Di **SQL Editor**, jalankan seluruh isi `supabase/setup.sql`.
+   File itu membuat tabel `profiles`, `opini`, dan `buku`, Row Level
+   Security (publik hanya membaca opini terbit dan seluruh katalog
+   buku, admin mengelola semua), dan bucket gambar publik
+   `opini-gambar` serta `buku-gambar` (unggah hanya admin).
+3. Isi environment variable dari **Project Settings > API**:
+   `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   (lihat `.env.example`), di `.env.local` dan di Vercel.
+4. Daftar lewat `/daftar`, lalu jadikan admin pertama di SQL Editor:
+
+   ```sql
+   update public.profiles set role = 'admin'
+   where email = 'email-admin@upi.edu';
+   ```
+
+   Akun baru berikutnya berstatus `menunggu` sampai disetujui dengan
+   perintah yang sama.
+5. Masuk lewat `/login`; dashboard terbuka di `/admin`.
+
+Tanpa environment variable, website tetap berjalan seperti sebelumnya
+dengan opini dari berkas saja.

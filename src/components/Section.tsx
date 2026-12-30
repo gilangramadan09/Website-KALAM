@@ -12,8 +12,8 @@ interface SectionProps {
 }
 
 const latar: Record<Nada, string> = {
-  putih: "bg-white",
-  krem: "bg-krem",
+  putih: "bg-[#faf8f2]/30",
+  krem: "bg-[#8fd08a]/25",
   hijau: "bg-primary-900 text-white",
 };
 
