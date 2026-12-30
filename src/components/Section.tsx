@@ -12,8 +12,8 @@ interface SectionProps {
 }
 
 const latar: Record<Nada, string> = {
-  putih: "bg-[#faf8f2]/20",
-  krem: "bg-[#5f8f5a]/25",
+  putih: "bg-white",
+  krem: "bg-[#f5f8f9]",
   hijau: "bg-primary-900 text-white",
 };
 
@@ -31,7 +31,7 @@ export default function Section({
     <section id={id} className={`scroll-mt-24 py-16 md:py-24 ${latar[nada]} ${className}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {(judul || subjudul) && (
-          <header className="mb-10 max-w-2xl md:mb-14">
+          <header className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
             {judul && (
               <h2
                 className={`text-3xl font-extrabold tracking-tight md:text-[2.5rem] md:leading-[1.15] ${
@@ -41,7 +41,7 @@ export default function Section({
                 {judul}
               </h2>
             )}
-            <span className="mt-4 block h-1.5 w-16 rounded-full bg-gold-400" aria-hidden="true" />
+            <span className="mx-auto mt-4 block h-1.5 w-16 rounded-full bg-gold-400" aria-hidden="true" />
             {subjudul && (
               <p className={`mt-5 text-lg leading-8 ${gelap ? "text-primary-100" : "text-slate-600"}`}>
                 {subjudul}

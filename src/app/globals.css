@@ -10,20 +10,10 @@
 
   body {
     @apply font-sans text-slate-800 antialiased;
-    /* Latar hijau kaya dan teduh seperti Beranda Aplikasi Keluarga KALAM:
-       sage dalam #5f8f5a di atas, melembut lewat hijau daun dan cream hangat,
-       terasa hidup tanpa terang menyilaukan. Kartu tetap putih. */
-    background-color: #b9d0a0;
-    background-image: linear-gradient(
-      180deg,
-      #5f8f5a 0%,
-      #749e67 22%,
-      #9fbf8a 45%,
-      #cfe0bd 66%,
-      #f4f1df 84%,
-      #b9d0a0 100%
-    );
-    background-attachment: fixed;
+    /* Latar putih bersih seperti referensi LSPI UIN Bandung (pilihan Gilang):
+       off-white sangat tipis, kartu putih border tipis bayangan lembut,
+       teal tua untuk judul/aksen, emas hanya aksen kecil. */
+    background-color: #f5f8f9;
   }
 
   h1,
