@@ -124,7 +124,7 @@ export default function Beranda() {
       </section>
 
       {/* Tentang Kami — dua video pilihan */}
-      <section className="bg-[#faf8f2]/40 pb-16 md:pb-24">
+      <section className="bg-[#faf8f2]/20 pb-16 md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
             <header className="max-w-2xl">

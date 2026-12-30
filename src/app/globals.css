@@ -10,18 +10,18 @@
 
   body {
     @apply font-sans text-slate-800 antialiased;
-    /* Latar hijau lembut seperti Beranda Aplikasi Keluarga KALAM:
-       hijau teduh #b7e3ac di atas memudar lewat #CDEBC2 ke cream #faf8f2,
-       terasa hijau tapi tidak terang menyilaukan. Kartu tetap putih. */
-    background-color: #e3f2d5;
+    /* Latar hijau kaya dan teduh seperti Beranda Aplikasi Keluarga KALAM:
+       sage dalam #5f8f5a di atas, melembut lewat hijau daun dan cream hangat,
+       terasa hidup tanpa terang menyilaukan. Kartu tetap putih. */
+    background-color: #b9d0a0;
     background-image: linear-gradient(
       180deg,
-      #b7e3ac 0%,
-      #cdebc2 24%,
-      #e6f4da 48%,
-      #f3f7e8 68%,
-      #faf8f2 85%,
-      #e3f2d5 100%
+      #5f8f5a 0%,
+      #749e67 22%,
+      #9fbf8a 45%,
+      #cfe0bd 66%,
+      #f4f1df 84%,
+      #b9d0a0 100%
     );
     background-attachment: fixed;
   }
