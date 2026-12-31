@@ -19,7 +19,7 @@
 // pemberitaan pada sumber yang dipantau, bukan kepentingan mutlak.
 // =====================================================================
 
-export type LevelIsu = "regional" | "nasional" | "global";
+export type LevelIsu = "kampus" | "regional" | "nasional" | "global";
 
 /** 1 = kantor berita/resmi, 2 = media bereputasi, 3 = media regional */
 export type TingkatSumber = 1 | 2 | 3;
@@ -31,6 +31,8 @@ export interface BeritaIsu {
   sumber: string;
   tingkat: TingkatSumber;
   level: LevelIsu;
+  /** Asal sumber, ditampilkan apa adanya: pihak kampus, mahasiswa, media. */
+  asal: string;
   /** ISO string */
   tanggal: string;
 }
@@ -41,6 +43,7 @@ interface SumberRss {
   level: LevelIsu;
   tingkat: TingkatSumber;
   maks: number;
+  asal: string;
 }
 
 // Hanya endpoint yang terverifikasi mengembalikan berita terkini dari
@@ -52,17 +55,23 @@ interface SumberRss {
 // dan domain hasilnya campur tanpa saringan kredibilitas, jadi tidak
 // dipakai sebagai sumber utama.
 export const SUMBER_RSS: SumberRss[] = [
+  // Kampus UPI — pers mahasiswa. Kabar UPI (pihak kampus) diambil
+  // lewat API publik WordPress-nya di ambilKabarUpi, karena umpan RSS
+  // berita.upi.edu terhalang perlindungan bot dari server ini.
+  // UPI Post belum ditemukan situs/umpan publiknya; akun Instagramnya
+  // masuk daftar pantau manual redaksi, tidak diambil otomatis.
+  { nama: "LPM Isola Pos", url: "https://isolapos.com/feed/", level: "kampus", tingkat: 2, maks: 10, asal: "Mahasiswa (pers mahasiswa UPI)" },
   // Regional — Jawa Barat
-  { nama: "ANTARA Jawa Barat", url: "https://jabar.antaranews.com/rss/terkini.xml", level: "regional", tingkat: 1, maks: 20 },
-  { nama: "detikJabar", url: "https://www.detik.com/jabar/berita/rss", level: "regional", tingkat: 3, maks: 25 },
+  { nama: "ANTARA Jawa Barat", url: "https://jabar.antaranews.com/rss/terkini.xml", level: "regional", tingkat: 1, maks: 20, asal: "Kantor berita" },
+  { nama: "detikJabar", url: "https://www.detik.com/jabar/berita/rss", level: "regional", tingkat: 3, maks: 25, asal: "Media regional" },
   // Nasional
-  { nama: "ANTARA News", url: "https://www.antaranews.com/rss/terkini.xml", level: "nasional", tingkat: 1, maks: 40 },
-  { nama: "Republika", url: "https://www.republika.co.id/rss", level: "nasional", tingkat: 2, maks: 15 },
-  { nama: "CNN Indonesia", url: "https://www.cnnindonesia.com/nasional/rss", level: "nasional", tingkat: 2, maks: 30 },
+  { nama: "ANTARA News", url: "https://www.antaranews.com/rss/terkini.xml", level: "nasional", tingkat: 1, maks: 40, asal: "Kantor berita" },
+  { nama: "Republika", url: "https://www.republika.co.id/rss", level: "nasional", tingkat: 2, maks: 15, asal: "Media nasional" },
+  { nama: "CNN Indonesia", url: "https://www.cnnindonesia.com/nasional/rss", level: "nasional", tingkat: 2, maks: 30, asal: "Media nasional" },
   // Global
-  { nama: "ANTARA Dunia", url: "https://www.antaranews.com/rss/dunia.xml", level: "global", tingkat: 1, maks: 20 },
-  { nama: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", level: "global", tingkat: 2, maks: 25 },
-  { nama: "CNN Indonesia Internasional", url: "https://www.cnnindonesia.com/internasional/rss", level: "global", tingkat: 2, maks: 30 },
+  { nama: "ANTARA Dunia", url: "https://www.antaranews.com/rss/dunia.xml", level: "global", tingkat: 1, maks: 20, asal: "Kantor berita" },
+  { nama: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", level: "global", tingkat: 2, maks: 25, asal: "Media internasional" },
+  { nama: "CNN Indonesia Internasional", url: "https://www.cnnindonesia.com/internasional/rss", level: "global", tingkat: 2, maks: 30, asal: "Media nasional" },
 ];
 
 export const LABEL_TINGKAT: Record<TingkatSumber, string> = {
@@ -120,6 +129,7 @@ async function ambilSumber(s: SumberRss): Promise<BeritaIsu[]> {
         sumber: s.nama,
         tingkat: s.tingkat,
         level: s.level,
+        asal: s.asal,
         tanggal: isNaN(tgl.getTime()) ? new Date().toISOString() : tgl.toISOString(),
       });
     }
@@ -153,6 +163,7 @@ async function ambilBmkg(): Promise<BeritaIsu[]> {
         sumber: "BMKG",
         tingkat: 1,
         level: "nasional",
+        asal: "Sumber resmi",
         tanggal: isNaN(tgl.getTime()) ? new Date().toISOString() : tgl.toISOString(),
       },
     ];
@@ -161,16 +172,108 @@ async function ambilBmkg(): Promise<BeritaIsu[]> {
   }
 }
 
+/**
+ * Kabar UPI, portal berita resmi kampus. Diambil dari API publik
+ * WordPress berita.upi.edu yang terverifikasi mengembalikan berita
+ * terkini dari server ini; judul dan ringkasan saja.
+ */
+async function ambilKabarUpi(): Promise<BeritaIsu[]> {
+  try {
+    const res = await fetch(
+      "https://berita.upi.edu/wp-json/wp/v2/posts?per_page=15&_fields=date,link,title,excerpt",
+      {
+        headers: { "User-Agent": UA },
+        signal: AbortSignal.timeout(9000),
+        next: { revalidate: 1800 },
+      },
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      date?: string;
+      link?: string;
+      title?: { rendered?: string };
+      excerpt?: { rendered?: string };
+    }[];
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter((b) => b.title?.rendered && b.link)
+      .map((b) => ({
+        judul: bersihkanTeks(b.title!.rendered!),
+        ringkasan: bersihkanTeks(b.excerpt?.rendered ?? "").slice(0, 400),
+        url: b.link!,
+        sumber: "Kabar UPI (Humas)",
+        tingkat: 1 as TingkatSumber,
+        level: "kampus" as LevelIsu,
+        asal: "Pihak kampus",
+        // Tanggal API dalam waktu setempat kampus (WIB).
+        tanggal: b.date
+          ? new Date(`${b.date}+07:00`).toISOString()
+          : new Date().toISOString(),
+      }));
+  } catch {
+    return [];
+  }
+}
+
 export interface DataPetaIsu {
   berita: BeritaIsu[];
-  sumberAktif: { nama: string; level: LevelIsu; tingkat: TingkatSumber; jumlah: number }[];
+  sumberAktif: {
+    nama: string;
+    level: LevelIsu;
+    tingkat: TingkatSumber;
+    asal: string;
+    jumlah: number;
+  }[];
   diambilPada: string;
+  /** Jejak pembersihan data, ditampilkan apa adanya di halaman. */
+  statistik: { sebelumDedupe: number; duplikatDibuang: number };
+}
+
+/** Kata judul untuk membandingkan kemiripan antar-sumber. */
+function kataJudul(judul: string): Set<string> {
+  return new Set(
+    judul
+      .toLowerCase()
+      .replace(/[^a-zà-ÿ0-9 ]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 3),
+  );
+}
+
+/**
+ * Berita yang sama sering dimuat beberapa media dengan judul nyaris
+ * sama. Yang dipertahankan satu saja: sumber bertingkat lebih baik,
+ * ringkasannya lebih lengkap. Kemiripan diukur dari tumpang tindih
+ * kata judul; ambangnya tinggi supaya berita berbeda tidak terbuang.
+ */
+function buangDuplikat(daftar: BeritaIsu[]): BeritaIsu[] {
+  const urut = [...daftar].sort(
+    (a, b) =>
+      a.tingkat - b.tingkat ||
+      b.ringkasan.length - a.ringkasan.length ||
+      b.tanggal.localeCompare(a.tanggal),
+  );
+  const simpan: { berita: BeritaIsu; kata: Set<string> }[] = [];
+  for (const b of urut) {
+    const kata = kataJudul(b.judul);
+    const mirip = simpan.some((s) => {
+      if (kata.size === 0 || s.kata.size === 0) return false;
+      let sama = 0;
+      for (const k of kata) if (s.kata.has(k)) sama++;
+      const gabungan = new Set([...kata, ...s.kata]).size;
+      const terkandung = sama / Math.min(kata.size, s.kata.size);
+      return sama / gabungan >= 0.55 || (terkandung >= 0.85 && Math.min(kata.size, s.kata.size) >= 5);
+    });
+    if (!mirip) simpan.push({ berita: b, kata });
+  }
+  return simpan.map((s) => s.berita);
 }
 
 export async function ambilDataPetaIsu(): Promise<DataPetaIsu> {
-  const [perSumber, bmkg] = await Promise.all([
+  const [perSumber, bmkg, kabarUpi] = await Promise.all([
     Promise.all(SUMBER_RSS.map(ambilSumber)),
     ambilBmkg(),
+    ambilKabarUpi(),
   ]);
   const terlihat = new Set<string>();
   const berita: BeritaIsu[] = [];
@@ -181,6 +284,7 @@ export async function ambilDataPetaIsu(): Promise<DataPetaIsu> {
         nama: SUMBER_RSS[i].nama,
         level: SUMBER_RSS[i].level,
         tingkat: SUMBER_RSS[i].tingkat,
+        asal: SUMBER_RSS[i].asal,
         jumlah: daftar.length,
       });
     }
@@ -192,11 +296,37 @@ export async function ambilDataPetaIsu(): Promise<DataPetaIsu> {
     }
   });
   if (bmkg.length > 0) {
-    sumberAktif.push({ nama: "BMKG", level: "nasional", tingkat: 1, jumlah: bmkg.length });
+    sumberAktif.push({
+      nama: "BMKG",
+      level: "nasional",
+      tingkat: 1,
+      asal: "Sumber resmi",
+      jumlah: bmkg.length,
+    });
     berita.push(...bmkg);
   }
-  berita.sort((a, b) => b.tanggal.localeCompare(a.tanggal));
-  return { berita, sumberAktif, diambilPada: new Date().toISOString() };
+  if (kabarUpi.length > 0) {
+    sumberAktif.push({
+      nama: "Kabar UPI (Humas)",
+      level: "kampus",
+      tingkat: 1,
+      asal: "Pihak kampus",
+      jumlah: kabarUpi.length,
+    });
+    berita.push(...kabarUpi);
+  }
+  const sebelumDedupe = berita.length;
+  const bersih = buangDuplikat(berita);
+  bersih.sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+  return {
+    berita: bersih,
+    sumberAktif,
+    diambilPada: new Date().toISOString(),
+    statistik: {
+      sebelumDedupe,
+      duplikatDibuang: sebelumDedupe - bersih.length,
+    },
+  };
 }
 
 // =====================================================================
@@ -234,7 +364,11 @@ const STOPWORDS = new Set(
     "says said say new more most other than then them they their there these those who whom " +
     "what when where which while amid against among per via off out up down first second " +
     "year years day days week month time people government officials according report reports " +
-    "news live update updates watch video photos photo read full story"
+    "news live update updates watch video photos photo read full story " +
+    "hal cara soal atas bawah sini situ sempat bakal langsung terkait " +
+    "terjadi menjadi dilakukan digelar berlangsung sejumlah berbagai " +
+    "wilayah daerah setempat berikut tersebut yakni diantaranya " +
+    "isolapos com www http https"
   ).split(/\s+/)
 );
 
@@ -258,6 +392,29 @@ const TESARUS: Record<string, string> = {
   "donald": "donald trump",
   "trump": "donald trump",
   "student": "mahasiswa",
+  // Nama tokoh yang sering ditulis sebagian; disatukan ke nama utuh
+  // hanya bila rujukannya jelas dari kebiasaan pemberitaan.
+  "prabowo": "prabowo subianto",
+  "gibran": "gibran rakabuming",
+  "jokowi": "joko widodo",
+  "anies": "anies baswedan",
+  "ganjar": "ganjar pranowo",
+  "ridwan kamil": "ridwan kamil",
+  "dedi": "dedi mulyadi",
+  "kdm": "dedi mulyadi",
+  "netanyahu": "benjamin netanyahu",
+  "zelensky": "volodymyr zelensky",
+  "putin": "vladimir putin",
+  // Tempat dan lembaga
+  "jabar": "jawa barat",
+  "dki": "jakarta",
+  "dki jakarta": "jakarta",
+  "kemendikdasmen": "kementerian pendidikan dasar dan menengah",
+  "kemendiktisaintek": "kementerian pendidikan tinggi",
+  "pbb": "perserikatan bangsa-bangsa",
+  "united nations": "perserikatan bangsa-bangsa",
+  "ceasefire": "gencatan senjata",
+  "cost of living": "biaya hidup",
 };
 
 function normalisasiKata(k: string): string {
@@ -315,6 +472,8 @@ const FRASA_PENTING = [
   "rumah sakit", "bantuan sosial", "lalu lintas", "kesehatan mental",
   "perubahan iklim", "gempa bumi", "tanah longsor", "harga beras",
   "bahan bakar", "kekerasan seksual", "perlindungan anak",
+  "gencatan senjata", "banjir bandang", "biaya kuliah", "lapangan kerja",
+  "daya beli", "harga pangan", "pendidikan tinggi", "uang kuliah",
 ];
 
 /** Kata kunci satu berita: kata tunggal, frasa dua kata, entitas. */
@@ -352,7 +511,14 @@ export function kataKunciBerita(b: BeritaIsu): string[] {
 export interface SimpulIsu {
   id: string;
   label: string;
+  /** Jumlah berita yang memuat kata ini, apa adanya. */
   frekuensi: number;
+  /**
+   * Frekuensi sesudah bobot sumber diseimbangkan. Media yang mengirim
+   * judul jauh lebih banyak tidak lagi menelan peta; angka berita yang
+   * ditampilkan ke pengunjung tetap frekuensi aslinya.
+   */
+  bobot: number;
   klaster: number;
   /** rata-rata waktu terbit berita yang memuat kata ini (epoch ms) */
   rataWaktu: number;
@@ -390,15 +556,32 @@ export function bangunJaringan(
   opsi: OpsiJaringan = {}
 ): JaringanIsu {
   const maksSimpul = opsi.maksSimpul ?? 80;
+  // Bobot tiap berita menurut jumlah judul sumbernya. Sumber yang
+  // mengirim jauh lebih banyak judul bobotnya diperkecil, yang sedikit
+  // diperbesar sedikit, dibatasi supaya tidak berbalik mendominasi.
+  const jumlahPerSumber = new Map<string, number>();
+  for (const b of berita)
+    jumlahPerSumber.set(b.sumber, (jumlahPerSumber.get(b.sumber) ?? 0) + 1);
+  const hitunganSumber = [...jumlahPerSumber.values()].sort((a, b) => a - b);
+  const tengahSumber =
+    hitunganSumber.length > 0
+      ? hitunganSumber[Math.floor(hitunganSumber.length / 2)]
+      : 1;
+  const bobotBerita = berita.map((b) => {
+    const n = jumlahPerSumber.get(b.sumber) ?? tengahSumber;
+    return Math.min(1.35, Math.max(0.65, Math.sqrt(tengahSumber / Math.max(n, 1))));
+  });
   // 1. Frekuensi dokumen tiap kata kunci
   const perBerita = berita.map(kataKunciBerita);
   const frekuensi = new Map<string, number>();
+  const bobotKata = new Map<string, number>();
   const waktuTotal = new Map<string, number>();
   const beritaPerKata = new Map<string, number[]>();
   perBerita.forEach((kata, idx) => {
     const waktu = new Date(berita[idx].tanggal).getTime();
     for (const k of kata) {
       frekuensi.set(k, (frekuensi.get(k) ?? 0) + 1);
+      bobotKata.set(k, (bobotKata.get(k) ?? 0) + bobotBerita[idx]);
       waktuTotal.set(k, (waktuTotal.get(k) ?? 0) + waktu);
       const daftar = beritaPerKata.get(k) ?? [];
       daftar.push(idx);
@@ -411,7 +594,11 @@ export function bangunJaringan(
   //    dibuang agar tidak menggandakan simpul yang sama.
   let kandidat = [...frekuensi.entries()]
     .filter(([, f]) => f >= ambangMinimum)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    .sort(
+      (a, b) =>
+        (bobotKata.get(b[0]) ?? 0) - (bobotKata.get(a[0]) ?? 0) ||
+        a[0].localeCompare(b[0]),
+    );
   const freqKata = new Map(kandidat);
   kandidat = kandidat.filter(([k, f]) => {
     if (!k.includes(" ")) return true;
@@ -424,27 +611,27 @@ export function bangunJaringan(
   // 3. Ko-okurensi dalam berita yang sama (kata per berita dibatasi
   //    yang terkuat agar berita panjang tidak membuat garis semu)
   const koOkurensi = new Map<string, number>();
-  for (const kata of perBerita) {
+  perBerita.forEach((kata, idx) => {
     const ada = kata
       .filter((k) => idTerpilih.has(k))
-      .sort((a, b) => (frekuensi.get(b) ?? 0) - (frekuensi.get(a) ?? 0))
+      .sort((a, b) => (bobotKata.get(b) ?? 0) - (bobotKata.get(a) ?? 0))
       .slice(0, MAKS_KATA_PER_BERITA);
     for (let i = 0; i < ada.length; i++) {
       for (let j = i + 1; j < ada.length; j++) {
         const kunci = ada[i] < ada[j] ? `${ada[i]}|${ada[j]}` : `${ada[j]}|${ada[i]}`;
-        koOkurensi.set(kunci, (koOkurensi.get(kunci) ?? 0) + 1);
+        koOkurensi.set(kunci, (koOkurensi.get(kunci) ?? 0) + bobotBerita[idx]);
       }
     }
-  }
+  });
   let garis: GarisIsu[] = [...koOkurensi.entries()]
-    .filter(([, c]) => c >= 2)
+    .filter(([, c]) => c >= 1.6)
     .map(([kunci, c]) => {
       const [a, b] = kunci.split("|");
       return {
         a,
         b,
-        koOkurensi: c,
-        asosiasi: c / ((frekuensi.get(a) ?? 1) * (frekuensi.get(b) ?? 1)),
+        koOkurensi: Math.round(c),
+        asosiasi: c / ((bobotKata.get(a) ?? 1) * (bobotKata.get(b) ?? 1)),
       };
     })
     .sort((x, y) => y.asosiasi - x.asosiasi)
@@ -523,6 +710,7 @@ export function bangunJaringan(
     id: k,
     label: k,
     frekuensi: f,
+    bobot: bobotKata.get(k) ?? f,
     klaster: nomorKlaster.get(k) ?? 0,
     rataWaktu: (waktuTotal.get(k) ?? 0) / f,
     beritaIdx: beritaPerKata.get(k) ?? [],

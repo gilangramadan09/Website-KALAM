@@ -28,14 +28,19 @@ export const metadata: Metadata = {
 // Berita diambil ulang paling lambat tiap 30 menit.
 export const revalidate = 1800;
 
-export default async function PetaIsuPage() {
-  const { berita, sumberAktif, diambilPada } = await ambilDataPetaIsu();
+export default async function PetaIsuPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ level?: string; waktu?: string }>;
+}) {
+  const [{ berita, sumberAktif, diambilPada, statistik }, params] =
+    await Promise.all([ambilDataPetaIsu(), searchParams]);
 
   return (
     <>
       <PageHeader
         judul="Peta Isu"
-        subjudul="Membaca arah zaman bersama. Kata kunci dari berita Jawa Barat, Indonesia, dan dunia dipetakan seperti VOSviewer: lingkaran besar berarti sering diberitakan, garis berarti sering muncul bersama, warna berarti satu klaster isu."
+        subjudul="Membaca arah zaman bersama, mulai dari kampus sendiri. Kata kunci dari berita UPI, Jawa Barat, Indonesia, dan dunia dipetakan seperti VOSviewer: lingkaran besar berarti sering diberitakan, garis berarti sering muncul bersama, warna berarti satu klaster isu."
       />
       <Section nada="krem">
         {berita.length === 0 ? (
@@ -44,18 +49,41 @@ export default async function PetaIsuPage() {
             berikutnya, silakan kembali beberapa saat lagi.
           </p>
         ) : (
-          <PetaIsu berita={berita} sumberAktif={sumberAktif} diambilPada={diambilPada} />
+          <PetaIsu
+            berita={berita}
+            sumberAktif={sumberAktif}
+            diambilPada={diambilPada}
+            statistik={statistik}
+            levelAwal={
+              params.level === "kampus" ||
+              params.level === "regional" ||
+              params.level === "nasional" ||
+              params.level === "global"
+                ? params.level
+                : "semua"
+            }
+            waktuAwal={
+              params.waktu === "0"
+                ? 0
+                : params.waktu === "1"
+                  ? 1
+                  : params.waktu === "7"
+                    ? 7
+                    : 3
+            }
+          />
         )}
 
         <div className="mx-auto mt-12 max-w-3xl space-y-6 leading-7 text-slate-700">
           <div>
-            <h2 className="text-2xl">Catatan redaksi</h2>
+            <h2 className="text-2xl">Cara membaca peta ini</h2>
             <p className="mt-3">
-              Peta ini menunjukkan keramaian pemberitaan pada sumber yang kami pantau,
-              bukan ukuran kepentingan yang mutlak dan bukan sikap resmi KALAM atas suatu
-              isu. Judul yang tampil adalah kutipan dari sumbernya. Sikap dan tafsir kami
-              tuangkan lewat kajian dan tulisan opini, setelah dibaca, diverifikasi, dan
-              didiskusikan bersama.
+              Peta ini menunjukkan apa yang sedang ramai diberitakan, bukan
+              vonis tentang mana yang paling penting. Lingkaran besar berarti
+              kata itu sering muncul, garis berarti dua kata sering muncul
+              bersama, dan warna menunjukkan gugus yang terbentuk dari
+              jaringan itu. Judul yang tampil adalah kutipan dari
+              sumbernya, lengkap dengan tautan ke berita aslinya.
             </p>
           </div>
 
@@ -81,6 +109,26 @@ export default async function PetaIsuPage() {
                 seimbang sehingga sumber yang mengirim lebih banyak judul cenderung lebih
                 menonjol. Karena itu setiap isu pada halaman ini menampilkan buktinya:
                 jumlah berita, nama dan tingkat sumbernya, serta tautan ke berita asli.
+              </p>
+              <p>
+                Berita yang sama sering dimuat beberapa media dengan judul
+                nyaris sama. Judul seperti itu kami hitung satu kali saja, dari
+                sumber yang tingkatnya lebih baik. Jumlah judul yang dibuang
+                karena duplikat kami tuliskan di atas peta. Bobot tiap sumber
+                juga kami seimbangkan: media yang mengirim judul jauh lebih
+                banyak tidak lagi menelan peta, sementara angka berita yang
+                tampil tetap jumlah aslinya.
+              </p>
+              <p>
+                Untuk kampus sendiri, kami memantau Kabar UPI dari pihak kampus
+                dan LPM Isola Pos dari mahasiswa. Keduanya kami labeli asal
+                usulnya dengan terbuka, supaya pembaca tahu mana suara kampus
+                dan mana suara mahasiswa. Akun Instagram mahasiswa yang ramai,
+                seperti UPI Post dan Isola Pos, belum kami ambil otomatis
+                karena tidak ada umpan publik yang sah dan stabil untuk itu;
+                akun-akun tersebut masuk daftar pantau manual pengurus,
+                supaya isu kampus yang ramai di sana tidak luput dari
+                perhatian kami.
               </p>
               <p>
                 Beberapa sumber bereputasi lain belum bisa kami ambil langsung dari server

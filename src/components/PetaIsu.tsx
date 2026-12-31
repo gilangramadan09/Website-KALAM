@@ -18,12 +18,14 @@ type ModeKata = "jaringan" | "overlay" | "kepadatan";
 
 const LABEL_LEVEL: Record<FilterLevel, string> = {
   semua: "Semua level",
+  kampus: "Kampus UPI",
   regional: "Regional (Jabar)",
   nasional: "Nasional",
   global: "Global",
 };
 
 const LABEL_LEVEL_SINGKAT: Record<LevelIsu, string> = {
+  kampus: "Kampus UPI",
   regional: "Regional",
   nasional: "Nasional",
   global: "Global",
@@ -213,6 +215,7 @@ export interface SumberInfo {
   nama: string;
   level: LevelIsu;
   tingkat: TingkatSumber;
+  asal: string;
   jumlah: number;
 }
 
@@ -220,13 +223,19 @@ export default function PetaIsu({
   berita,
   sumberAktif,
   diambilPada,
+  statistik,
+  levelAwal = "semua",
+  waktuAwal = 3,
 }: {
   berita: BeritaIsu[];
   sumberAktif: SumberInfo[];
   diambilPada: string;
+  statistik?: { sebelumDedupe: number; duplikatDibuang: number };
+  levelAwal?: FilterLevel;
+  waktuAwal?: FilterWaktu;
 }) {
-  const [level, setLevel] = useState<FilterLevel>("semua");
-  const [waktu, setWaktu] = useState<FilterWaktu>(3);
+  const [level, setLevel] = useState<FilterLevel>(levelAwal);
+  const [waktu, setWaktu] = useState<FilterWaktu>(waktuAwal);
   const [tampilan, setTampilan] = useState<Tampilan>("kata");
   const [modeKata, setModeKata] = useState<ModeKata>("jaringan");
   const [ambang, setAmbang] = useState(3);
@@ -324,7 +333,8 @@ export default function PetaIsu({
       return { k, x: cx - ((cx - v.x) / v.k) * k, y: cy - ((cy - v.y) / v.k) * k };
     });
   const maksFreq = Math.max(...jaringan.simpul.map((s) => s.frekuensi), 1);
-  const radiusKata = (f: number) => 5 + 17 * Math.sqrt(f / maksFreq);
+  const maksBobot = Math.max(...jaringan.simpul.map((s) => s.bobot), 1);
+  const radiusKata = (bobot: number) => 5 + 17 * Math.sqrt(bobot / maksBobot);
   const maksAsosiasi = Math.max(...jaringan.garis.map((g) => g.asosiasi), 1e-9);
   const waktuMin = Math.min(...jaringan.simpul.map((s) => s.rataWaktu), Date.now());
   const waktuMaks = Math.max(...jaringan.simpul.map((s) => s.rataWaktu), waktuMin + 1);
@@ -358,8 +368,8 @@ export default function PetaIsu({
               {b.judul}
             </a>
             <p className="mt-0.5 text-xs text-slate-500">
-              {b.sumber} (tingkat {b.tingkat}) · {LABEL_LEVEL_SINGKAT[b.level]} ·{" "}
-              {waktuRelatif(b.tanggal)}
+              {b.sumber} · {b.asal} · tingkat {b.tingkat} ·{" "}
+              {LABEL_LEVEL_SINGKAT[b.level]} · {waktuRelatif(b.tanggal)}
             </p>
           </li>
         );
@@ -420,6 +430,7 @@ export default function PetaIsu({
     </dl>
   );
 
+
   return (
     <div>
       {/* Panel bukti data */}
@@ -436,6 +447,15 @@ export default function PetaIsu({
           </div>
         ))}
       </div>
+
+      {statistik && statistik.duplikatDibuang > 0 && (
+        <p className="mt-3 text-sm leading-6 text-slate-600">
+          Dari {statistik.sebelumDedupe} judul yang masuk,{" "}
+          {statistik.duplikatDibuang} judul yang nyaris sama antar-media kami
+          hitung satu kali saja, supaya berita yang sama tidak terdengar
+          lebih ramai dari kenyataannya.
+        </p>
+      )}
 
       {/* Kendali */}
       <div className="mt-5 flex flex-col gap-3">
@@ -746,7 +766,7 @@ export default function PetaIsu({
                   })}
                 {jaringan.simpul.map((s) => {
                   const p = posisiKata.get(s.id)!;
-                  const r = radiusKata(s.frekuensi);
+                  const r = radiusKata(s.bobot);
                   const redup = cocokCari !== null && !cocokCari.has(s.id);
                   const warna =
                     modeKata === "overlay"
@@ -900,6 +920,7 @@ export default function PetaIsu({
         </>
       )}
 
+
       {/* Tabel sumber pada saringan aktif */}
       <div className="mt-10">
         <h3 className="text-lg font-bold text-primary-900">
@@ -910,10 +931,11 @@ export default function PetaIsu({
           media regional. Angka menunjukkan berita dari sumber itu yang masuk saringan aktif.
         </p>
         <div className="mt-3 overflow-x-auto rounded-2xl bg-white ring-1 ring-primary-100">
-          <table className="w-full min-w-[540px] text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="border-b border-primary-100 text-primary-900">
                 <th className="px-4 py-3 font-bold">Sumber</th>
+                <th className="px-4 py-3 font-bold">Asal</th>
                 <th className="px-4 py-3 font-bold">Level</th>
                 <th className="px-4 py-3 font-bold">Tingkat</th>
                 <th className="px-4 py-3 text-right font-bold">Berita pada saringan</th>
@@ -928,6 +950,7 @@ export default function PetaIsu({
                   }`}
                 >
                   <td className="px-4 py-2.5 font-semibold">{s.nama}</td>
+                  <td className="px-4 py-2.5">{s.asal}</td>
                   <td className="px-4 py-2.5">{LABEL_LEVEL_SINGKAT[s.level]}</td>
                   <td className="px-4 py-2.5">
                     {s.tingkat} — {LABEL_TINGKAT[s.tingkat]}
@@ -942,3 +965,4 @@ export default function PetaIsu({
     </div>
   );
 }
+
