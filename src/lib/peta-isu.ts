@@ -61,6 +61,13 @@ export const SUMBER_RSS: SumberRss[] = [
   // UPI Post belum ditemukan situs/umpan publiknya; akun Instagramnya
   // masuk daftar pantau manual pengurus, tidak diambil otomatis.
   { nama: "LPM Isola Pos", url: "https://isolapos.com/feed/", level: "kampus", tingkat: 2, maks: 10, asal: "Mahasiswa (pers mahasiswa UPI)" },
+  // Pers mahasiswa fakultas/prodi dan himpunan yang umpan publiknya
+  // terverifikasi dari server ini (1 Jan 2027). Literat (literat.my.id)
+  // terputus dari server ini, BEM/DPM REMA dan himpunan lain tidak
+  // punya umpan publik yang stabil, jadi tetap pantau manual.
+  { nama: "JMPS Pendidikan Sosiologi", url: "https://jmpsupi.blogspot.com/feeds/posts/default?alt=rss&max-results=25", level: "kampus", tingkat: 2, maks: 8, asal: "Mahasiswa (pers mahasiswa prodi)" },
+  { nama: "UPP HMCH PPKn", url: "https://upphmch.blogspot.com/feeds/posts/default?alt=rss&max-results=25", level: "kampus", tingkat: 2, maks: 5, asal: "Mahasiswa (pers mahasiswa prodi)" },
+  { nama: "HMST UPI Purwakarta", url: "https://www.hmstupi.com/feeds/posts/default?alt=rss&max-results=25", level: "kampus", tingkat: 2, maks: 4, asal: "Mahasiswa (himpunan mahasiswa)" },
   // Regional — Jawa Barat
   { nama: "ANTARA Jawa Barat", url: "https://jabar.antaranews.com/rss/terkini.xml", level: "regional", tingkat: 1, maks: 20, asal: "Kantor berita" },
   { nama: "detikJabar", url: "https://www.detik.com/jabar/berita/rss", level: "regional", tingkat: 3, maks: 25, asal: "Media regional" },
@@ -83,12 +90,14 @@ export const LABEL_TINGKAT: Record<TingkatSumber, string> = {
 function bersihkanTeks(s: string): string {
   return s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
+    // Sebagian umpan (Blogger) mengodekan HTML ringkasannya; uraikan
+    // dulu supaya tag dan atributnya ikut terbuang, bukan jadi kata.
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
     .replace(/&nbsp;/g, " ")
     .replace(/&mdash;|&ndash;/g, " ")
     .replace(/&hellip;/g, " ")
@@ -178,9 +187,13 @@ async function ambilBmkg(): Promise<BeritaIsu[]> {
  * mengembalikan judul, tautan, dan tanggal terkini dari server ini
  * (diuji 1 Jan 2027) yang masuk daftar. Kuota tiap unit dibatasi
  * kecil dan seimbang supaya satu fakultas tidak menelan peta kampus.
- * Yang dicoba dan gagal: FIP (401/403), FPBS/FPEB/FPSD (404),
+ * Yang dicoba dan gagal: FIP (401/403), FPBS/FPEB/FPSD/FPTI (404),
  * FPMIPA/FPTK (koneksi ditutup), Kampus Cibiru/Sumedang/Serang (404),
- * Perpustakaan (koneksi ditutup), Kemahasiswaan/Ditmawa (403).
+ * Perpustakaan (koneksi ditutup). Jalur lain yang ikut dicoba untuk
+ * unit-unit itu (RSS, sitemap, rest_route) sama-sama terhalang
+ * perlindungan bot. Direktorat Kemahasiswaan akhirnya lolos lewat
+ * host ditmawa.upi.edu, dan unit pendukung lain yang API publiknya
+ * terbuka ikut dipantau dengan kuota kecil.
  */
 interface SumberWp {
   nama: string;
@@ -197,6 +210,11 @@ const SUMBER_WP_KAMPUS: SumberWp[] = [
   { nama: "Sekolah Pascasarjana UPI", host: "sps.upi.edu", maks: 6 },
   { nama: "UPI Kampus Tasikmalaya", host: "kd-tasikmalaya.upi.edu", maks: 5 },
   { nama: "UPI Kampus Purwakarta", host: "kd-purwakarta.upi.edu", maks: 4 },
+  { nama: "Direktorat Kemahasiswaan UPI", host: "ditmawa.upi.edu", maks: 6 },
+  { nama: "DSTI UPI", host: "dsti.upi.edu", maks: 5 },
+  { nama: "Biro Aset dan Lingkungan UPI", host: "sarpras.upi.edu", maks: 5 },
+  { nama: "Direktorat Inovasi UPI", host: "inovasi.upi.edu", maks: 5 },
+  { nama: "PPID UPI", host: "ppid.upi.edu", maks: 4 },
 ];
 
 async function ambilSumberWp(s: SumberWp): Promise<BeritaIsu[]> {
@@ -210,7 +228,12 @@ async function ambilSumberWp(s: SumberWp): Promise<BeritaIsu[]> {
       },
     );
     if (!res.ok) return [];
-    const data = (await res.json()) as {
+    // Sebagian unit menyelipkan pesan galat PHP sebelum JSON-nya;
+    // ambil larik JSON-nya saja supaya sumbernya tetap terbaca.
+    const mentah = await res.text();
+    const awal = mentah.indexOf("[{");
+    if (awal < 0) return [];
+    const data = JSON.parse(mentah.slice(awal)) as {
       date?: string;
       link?: string;
       title?: { rendered?: string };
@@ -397,7 +420,7 @@ const STOPWORDS = new Set(
     "hal cara soal atas bawah sini situ sempat bakal langsung terkait " +
     "terjadi menjadi dilakukan digelar berlangsung sejumlah berbagai " +
     "wilayah daerah setempat berikut tersebut yakni diantaranya " +
-    "isolapos com www http https"
+    "isolapos com www http https style text-align center span div class justify font-size href src img"
   ).split(/\s+/)
 );
 

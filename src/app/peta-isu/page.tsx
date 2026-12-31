@@ -122,8 +122,11 @@ export default async function PetaIsuPage({
               <p>
                 Untuk kampus sendiri, suara pihak kampus kami pantau dari
                 Kabar UPI, Humas UPI, FPIPS, FPOK, Fakultas Kedokteran,
-                Sekolah Pascasarjana, serta Kampus Tasikmalaya dan
-                Purwakarta. Suara mahasiswa kami pantau dari LPM Isola Pos.
+                Sekolah Pascasarjana, Kampus Tasikmalaya dan Purwakarta,
+                Direktorat Kemahasiswaan, DSTI, Biro Aset dan Lingkungan,
+                Direktorat Inovasi, serta PPID UPI. Suara mahasiswa kami
+                pantau dari LPM Isola Pos, JMPS Pendidikan Sosiologi, UPP
+                HMCH PPKn, dan HMST UPI Purwakarta.
                 Semuanya kami labeli asal usulnya dengan terbuka, supaya
                 pembaca tahu mana suara kampus dan mana suara mahasiswa.
                 Beberapa fakultas dan kampus daerah lain belum bisa kami
