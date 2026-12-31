@@ -8,6 +8,21 @@ export const metadata: Metadata = {
   title: "Peta Isu",
   description:
     "Peta jaringan kata kunci isu yang sedang berkembang di Jawa Barat, Indonesia, dan dunia, dipantau langsung dari berita sumber kredibel oleh LDK KALAM UPI.",
+  openGraph: {
+    title: "Peta Isu | LDK KALAM UPI",
+    description:
+      "Isu regional, nasional, dan global dipetakan seperti VOSviewer, langsung dari berita sumber kredibel dan diperbarui tiap 30 menit.",
+    url: "https://website-kalam.vercel.app/peta-isu",
+    siteName: "LDK KALAM UPI",
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Peta Isu | LDK KALAM UPI",
+    description:
+      "Isu regional, nasional, dan global dipetakan seperti VOSviewer, langsung dari berita sumber kredibel.",
+  },
 };
 
 // Berita diambil ulang paling lambat tiap 30 menit.
