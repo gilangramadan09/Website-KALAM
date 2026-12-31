@@ -120,10 +120,16 @@ export default async function PetaIsuPage({
                 tampil tetap jumlah aslinya.
               </p>
               <p>
-                Untuk kampus sendiri, kami memantau Kabar UPI dari pihak kampus
-                dan LPM Isola Pos dari mahasiswa. Keduanya kami labeli asal
-                usulnya dengan terbuka, supaya pembaca tahu mana suara kampus
-                dan mana suara mahasiswa. Akun Instagram mahasiswa yang ramai,
+                Untuk kampus sendiri, suara pihak kampus kami pantau dari
+                Kabar UPI, Humas UPI, FPIPS, FPOK, Fakultas Kedokteran,
+                Sekolah Pascasarjana, serta Kampus Tasikmalaya dan
+                Purwakarta. Suara mahasiswa kami pantau dari LPM Isola Pos.
+                Semuanya kami labeli asal usulnya dengan terbuka, supaya
+                pembaca tahu mana suara kampus dan mana suara mahasiswa.
+                Beberapa fakultas dan kampus daerah lain belum bisa kami
+                ambil karena situsnya menolak pengambilan otomatis dari
+                server ini, dan kami tidak menggantinya dengan sumber yang
+                tidak jelas penanggung jawabnya. Akun Instagram mahasiswa yang ramai,
                 seperti UPI Post dan Isola Pos, belum kami ambil otomatis
                 karena tidak ada umpan publik yang sah dan stabil untuk itu;
                 akun-akun tersebut masuk daftar pantau manual pengurus,

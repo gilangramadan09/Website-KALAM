@@ -55,11 +55,11 @@ interface SumberRss {
 // dan domain hasilnya campur tanpa saringan kredibilitas, jadi tidak
 // dipakai sebagai sumber utama.
 export const SUMBER_RSS: SumberRss[] = [
-  // Kampus UPI — pers mahasiswa. Kabar UPI (pihak kampus) diambil
-  // lewat API publik WordPress-nya di ambilKabarUpi, karena umpan RSS
-  // berita.upi.edu terhalang perlindungan bot dari server ini.
+  // Kampus UPI — pers mahasiswa lewat RSS. Sumber pihak kampus
+  // diambil lewat API publik WordPress di SUMBER_WP_KAMPUS di bawah,
+  // karena umpan RSS beberapa situs UPI terhalang perlindungan bot.
   // UPI Post belum ditemukan situs/umpan publiknya; akun Instagramnya
-  // masuk daftar pantau manual redaksi, tidak diambil otomatis.
+  // masuk daftar pantau manual pengurus, tidak diambil otomatis.
   { nama: "LPM Isola Pos", url: "https://isolapos.com/feed/", level: "kampus", tingkat: 2, maks: 10, asal: "Mahasiswa (pers mahasiswa UPI)" },
   // Regional — Jawa Barat
   { nama: "ANTARA Jawa Barat", url: "https://jabar.antaranews.com/rss/terkini.xml", level: "regional", tingkat: 1, maks: 20, asal: "Kantor berita" },
@@ -173,14 +173,36 @@ async function ambilBmkg(): Promise<BeritaIsu[]> {
 }
 
 /**
- * Kabar UPI, portal berita resmi kampus. Diambil dari API publik
- * WordPress berita.upi.edu yang terverifikasi mengembalikan berita
- * terkini dari server ini; judul dan ringkasan saja.
+ * Sumber kampus UPI dari pihak kampus, diambil dari API publik
+ * WordPress masing-masing unit. Hanya unit yang terverifikasi
+ * mengembalikan judul, tautan, dan tanggal terkini dari server ini
+ * (diuji 1 Jan 2027) yang masuk daftar. Kuota tiap unit dibatasi
+ * kecil dan seimbang supaya satu fakultas tidak menelan peta kampus.
+ * Yang dicoba dan gagal: FIP (401/403), FPBS/FPEB/FPSD (404),
+ * FPMIPA/FPTK (koneksi ditutup), Kampus Cibiru/Sumedang/Serang (404),
+ * Perpustakaan (koneksi ditutup), Kemahasiswaan/Ditmawa (403).
  */
-async function ambilKabarUpi(): Promise<BeritaIsu[]> {
+interface SumberWp {
+  nama: string;
+  host: string;
+  maks: number;
+}
+
+const SUMBER_WP_KAMPUS: SumberWp[] = [
+  { nama: "Kabar UPI (Humas)", host: "berita.upi.edu", maks: 8 },
+  { nama: "Humas UPI", host: "humas.upi.edu", maks: 6 },
+  { nama: "FPIPS UPI", host: "fpips.upi.edu", maks: 8 },
+  { nama: "FPOK UPI", host: "fpok.upi.edu", maks: 6 },
+  { nama: "Fakultas Kedokteran UPI", host: "fk.upi.edu", maks: 5 },
+  { nama: "Sekolah Pascasarjana UPI", host: "sps.upi.edu", maks: 6 },
+  { nama: "UPI Kampus Tasikmalaya", host: "kd-tasikmalaya.upi.edu", maks: 5 },
+  { nama: "UPI Kampus Purwakarta", host: "kd-purwakarta.upi.edu", maks: 4 },
+];
+
+async function ambilSumberWp(s: SumberWp): Promise<BeritaIsu[]> {
   try {
     const res = await fetch(
-      "https://berita.upi.edu/wp-json/wp/v2/posts?per_page=15&_fields=date,link,title,excerpt",
+      `https://${s.host}/wp-json/wp/v2/posts?per_page=${s.maks}&_fields=date,link,title,excerpt`,
       {
         headers: { "User-Agent": UA },
         signal: AbortSignal.timeout(9000),
@@ -201,7 +223,7 @@ async function ambilKabarUpi(): Promise<BeritaIsu[]> {
         judul: bersihkanTeks(b.title!.rendered!),
         ringkasan: bersihkanTeks(b.excerpt?.rendered ?? "").slice(0, 400),
         url: b.link!,
-        sumber: "Kabar UPI (Humas)",
+        sumber: s.nama,
         tingkat: 1 as TingkatSumber,
         level: "kampus" as LevelIsu,
         asal: "Pihak kampus",
@@ -270,10 +292,10 @@ function buangDuplikat(daftar: BeritaIsu[]): BeritaIsu[] {
 }
 
 export async function ambilDataPetaIsu(): Promise<DataPetaIsu> {
-  const [perSumber, bmkg, kabarUpi] = await Promise.all([
+  const [perSumber, bmkg, perSumberKampus] = await Promise.all([
     Promise.all(SUMBER_RSS.map(ambilSumber)),
     ambilBmkg(),
-    ambilKabarUpi(),
+    Promise.all(SUMBER_WP_KAMPUS.map(ambilSumberWp)),
   ]);
   const terlihat = new Set<string>();
   const berita: BeritaIsu[] = [];
@@ -305,16 +327,23 @@ export async function ambilDataPetaIsu(): Promise<DataPetaIsu> {
     });
     berita.push(...bmkg);
   }
-  if (kabarUpi.length > 0) {
-    sumberAktif.push({
-      nama: "Kabar UPI (Humas)",
-      level: "kampus",
-      tingkat: 1,
-      asal: "Pihak kampus",
-      jumlah: kabarUpi.length,
-    });
-    berita.push(...kabarUpi);
-  }
+  perSumberKampus.forEach((daftar, i) => {
+    if (daftar.length > 0) {
+      sumberAktif.push({
+        nama: SUMBER_WP_KAMPUS[i].nama,
+        level: "kampus",
+        tingkat: 1,
+        asal: "Pihak kampus",
+        jumlah: daftar.length,
+      });
+    }
+    for (const b of daftar) {
+      const kunci = b.url.split("?")[0];
+      if (terlihat.has(kunci)) continue;
+      terlihat.add(kunci);
+      berita.push(b);
+    }
+  });
   const sebelumDedupe = berita.length;
   const bersih = buangDuplikat(berita);
   bersih.sort((a, b) => b.tanggal.localeCompare(a.tanggal));
